@@ -1,0 +1,5178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Appointment Booking - SA Hospitals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(10, 10, 30, 0.75) 0%, rgba(20, 30, 60, 0.75) 50%, rgba(15, 20, 50, 0.75) 100%),
+                url('logo_make_11_06_2023_417.jpg') center/cover fixed no-repeat;
+            overflow-x: hidden;
+            overflow-y: auto;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 15% 40%, rgba(59, 130, 246, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(8, 145, 178, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============ HEADER & NAVIGATION ============ */
+        header {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(50px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        header:hover {
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .logo:hover {
+            transform: translateY(-3px);
+            gap: 16px;
+        }
+
+        .logo-icon {
+            font-size: 40px;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.35),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover .logo-icon {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 15px 45px rgba(59, 130, 246, 0.5);
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.8px;
+            line-height: 1.1;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 42px;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            letter-spacing: 0.2px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #3b82f6 0%, #0891b2 100%);
+            transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 2px;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: white;
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .btn-book:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5),
+                        0 0 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-book:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        .hero-section {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: visible;
+            background: linear-gradient(135deg, 
+                rgba(15, 12, 41, 0.95) 0%, 
+                rgba(20, 40, 70, 0.9) 50%, 
+                rgba(10, 25, 50, 0.95) 100%);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1.5px solid rgba(59, 130, 246, 0.4);
+            color: #3b82f6;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .hero-badge:hover {
+            background: rgba(59, 130, 246, 0.25);
+            border-color: rgba(59, 130, 246, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.25);
+        }
+
+        .hero-badge span {
+            font-size: 18px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-title {
+            font-size: 76px;
+            font-weight: 950;
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 30px 0;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            text-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 55px;
+            line-height: 1.8;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 80px;
+        }
+
+        .btn-primary-cta {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            padding: 18px 55px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 750;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary-cta:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(59, 130, 246, 0.7),
+                        0 0 50px rgba(59, 130, 246, 0.4),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary-cta:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-cta:active {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn-secondary-cta {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.98);
+            padding: 18px 55px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-secondary-cta:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.15),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary-cta:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary-cta:active {
+            transform: translateY(-3px);
+        }
+
+        /* ============ TRUST BADGES SECTION ============ */
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 70px;
+            padding: 70px 50px;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.05) 0%, 
+                rgba(16, 185, 129, 0.05) 50%, 
+                rgba(59, 130, 246, 0.03) 100%);
+            border: 1.5px solid rgba(59, 130, 246, 0.15);
+            border-radius: 25px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .trust-badge-card {
+            text-align: center;
+            padding: 35px 30px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(59, 130, 246, 0.2);
+            transition: transform 0.25s ease-out, background 0.25s ease-out, border-color 0.25s ease-out, box-shadow 0.25s ease-out;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .trust-badge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.2s ease-out;
+            pointer-events: none;
+        }
+
+        .trust-badge-card:hover {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .trust-badge-card:hover::before {
+            opacity: 1;
+        }
+
+        .badge-icon {
+            font-size: 52px;
+            margin-bottom: 18px;
+            display: block;
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+        }
+
+        .trust-badge-card:hover .badge-icon {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        .badge-number {
+            font-size: 42px;
+            font-weight: 950;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .badge-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+        }
+
+        .badge-description {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ============ MAIN BOOKING SECTION ============ */
+        .booking-section-title {
+            text-align: center;
+            margin: 80px 0 60px 0;
+            padding: 0 20px;
+        }
+
+        .section-eyebrow {
+            font-size: 13px;
+            color: #3b82f6;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading {
+            font-size: 48px;
+            font-weight: 950;
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 50%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: -0.8px;
+        }
+
+        /* ============ BOOKING CONTAINER ============ */
+        .booking-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+            display: none;
+        }
+
+        .booking-header h1 {
+            font-size: 64px;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            text-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+        }
+
+        .booking-header p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4),
+                            inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 20px 60px rgba(59, 130, 246, 0.6),
+                            0 0 50px rgba(59, 130, 246, 0.4),
+                            inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        /* ============ STEP INDICATOR ============ */
+        .steps-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 70px;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .steps-indicator::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.6) 50%, rgba(59, 130, 246, 0.2) 100%);
+            z-index: 1;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 2.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.55);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-color: #3b82f6;
+            transform: scale(1.2) rotateY(360deg);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+        }
+
+        .step.completed .step-circle {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+        }
+
+        .step.completed .step-circle::after {
+            content: '✓';
+            position: absolute;
+            font-weight: 900;
+            font-size: 24px;
+        }
+
+        .step-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.48);
+            font-weight: 700;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+        }
+
+        .step.active .step-label,
+        .step.completed .step-label {
+            color: white;
+            font-weight: 800;
+        }
+
+        /* ============ BOOKING FORM ============ */
+        .booking-form {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 30px;
+            padding: 45px;
+            backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 44px;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 16px rgba(59, 130, 246, 0.25);
+        }
+
+        .section-title + p {
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 40px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* ============ FORM INPUTS ============ */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .form-group input[type="date"],
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 18px 22px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+            color: white;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group input[type="date"]::placeholder,
+        .form-group input[type="text"]::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group input[type="date"]:focus,
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.14);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3),
+                        inset 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ============ TEXTAREA STYLING ============ */
+        .form-group textarea {
+            width: 100%;
+            padding: 22px 26px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.08) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 18px;
+            font-size: 16px;
+            line-height: 1.6;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            color: rgba(255, 255, 255, 0.95);
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.15),
+                        0 8px 32px rgba(0, 0, 0, 0.1);
+            resize: vertical;
+            min-height: 140px;
+            max-height: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+            font-style: italic;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(59, 130, 246, 0.12) 100%);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.25),
+                        inset 0 4px 15px rgba(59, 130, 246, 0.08),
+                        0 12px 40px rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea:hover:not(:focus) {
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.15),
+                        0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* ============ SPECIALTY CARDS ============ */
+        .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        .specialty-card {
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.088);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .specialty-card:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.18);
+            transform: translateY(-12px);
+            box-shadow: 0 25px 55px rgba(102, 126, 234, 0.25);
+        }
+
+        .specialty-card.selected {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 25px 60px rgba(59, 130, 246, 0.5);
+            transform: scale(1.08);
+        }
+
+        .specialty-icon {
+            font-size: 52px;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .specialty-card:hover .specialty-icon {
+            transform: scale(1.3) rotate(12deg);
+        }
+
+        .specialty-name {
+            font-size: 17px;
+            font-weight: 750;
+            transition: all 0.3s;
+        }
+
+        /* ============ DOCTOR CARDS ============ */
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        .doctor-card {
+            padding: 40px 25px;
+            background: rgba(255, 255, 255, 0.088);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .doctor-card:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.18);
+            transform: translateY(-12px);
+            box-shadow: 0 25px 55px rgba(102, 126, 234, 0.25);
+        }
+
+        .doctor-card.selected {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 25px 60px rgba(59, 130, 246, 0.5);
+        }
+
+        .doctor-avatar {
+            font-size: 64px;
+            margin-bottom: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .doctor-card:hover .doctor-avatar {
+            transform: scale(1.25);
+        }
+
+        .doctor-name {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .doctor-specialty {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* ============ TIME SLOTS ============ */
+        .time-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .time-slot {
+            padding: 22px 16px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border: 2.5px solid rgba(59, 130, 246, 0.25);
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            font-size: 16px;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .time-slot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.4s ease-in-out;
+        }
+
+        .time-slot:hover::before {
+            left: 100%;
+        }
+
+        .time-slot:hover {
+            border-color: #0891b2;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.25) 0%, rgba(59, 130, 246, 0.15) 100%);
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(8, 145, 178, 0.35),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, #0891b2 0%, #3b82f6 100%);
+            color: white;
+            border-color: #06b6d4;
+            box-shadow: 0 20px 50px rgba(6, 182, 212, 0.5),
+                        inset 0 1px 2px rgba(255, 255, 255, 0.2),
+                        0 0 20px rgba(6, 182, 212, 0.3);
+            transform: scale(1.08);
+            position: relative;
+        }
+
+        .time-slot.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .time-slot.unavailable {
+            opacity: 0.45;
+            cursor: not-allowed;
+            background: linear-gradient(135deg, rgba(255, 59, 85, 0.08) 0%, rgba(255, 59, 85, 0.04) 100%);
+            border-color: rgba(255, 59, 85, 0.15);
+            box-shadow: 0 8px 20px rgba(255, 59, 85, 0.08);
+        }
+
+        .time-slot.unavailable:hover {
+            transform: none;
+            box-shadow: 0 8px 20px rgba(255, 59, 85, 0.08);
+        }
+
+        /* ============ SUCCESS BOOKING MODAL ============ */
+        .success-modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeInOverlay 0.3s ease-out;
+            backdrop-filter: blur(8px);
+        }
+
+        .success-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-modal-content {
+            background: linear-gradient(135deg, rgba(31, 41, 55, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+            animation: slideUpSuccess 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1.5px solid rgba(16, 185, 129, 0.3);
+        }
+
+        @keyframes slideUpSuccess {
+            from {
+                transform: translateY(60px) scale(0.92);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* NEW: Booking Confirmed Banner */
+        .booking-confirmed-banner {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
+            font-weight: 900;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-confirmed-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* NEW: Bill Section */
+        .bill-section {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .bill-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+        }
+
+        .bill-item:last-child {
+            border-bottom: none;
+            font-weight: 900;
+            font-size: 18px;
+            color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .bill-label {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .bill-amount {
+            color: #10b981;
+            font-weight: 800;
+        }
+
+        .success-checkmark {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            margin: 0 auto;
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
+            animation: checkmarkBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes checkmarkBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .success-modal-body h2 {
+            font-size: 36px;
+            color: #10b981;
+            text-align: center;
+            margin: 20px 0 10px 0;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .success-message {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .booking-id-section {
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px dashed rgba(16, 185, 129, 0.5);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .booking-id-label {
+            font-size: 12px;
+            color: #10b981;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .booking-id-value {
+            font-size: 28px;
+            font-weight: 900;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            word-break: break-all;
+        }
+
+        .copy-id-btn {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid #10b981;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .copy-id-btn:hover {
+            background: rgba(16, 185, 129, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .booking-details-section {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-icon {
+            font-size: 18px;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+            min-width: 70px;
+        }
+
+        .detail-value {
+            color: #10b981;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .confirmation-note {
+            background: rgba(16, 185, 129, 0.08);
+            border-left: 4px solid #10b981;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.75);
+            line-height: 1.6;
+        }
+
+        .confirmation-note p {
+            margin: 8px 0;
+        }
+
+        .confirmation-note strong {
+            color: #10b981;
+        }
+
+        .success-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ============ RECEIPT MODAL STYLES ============ */
+        .receipt-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4000;
+            backdrop-filter: blur(8px);
+        }
+
+        .receipt-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .receipt-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .receipt-modal-content {
+            background: linear-gradient(135deg, white 0%, #f8fafc 100%);
+            border-radius: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.5);
+            animation: slideUpReceipt 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        @keyframes slideUpReceipt {
+            from {
+                transform: translateY(50px) scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .receipt-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px 30px 20px;
+            border-bottom: 2px solid #e2e8f0;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-radius: 22px 22px 0 0;
+        }
+
+        .hospital-logo img {
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hospital-info h1 {
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .hospital-info p {
+            margin: 4px 0;
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .receipt-title {
+            text-align: center;
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, white 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .receipt-title h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 12px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .receipt-id {
+            font-size: 18px;
+            font-weight: 900;
+            color: #3b82f6;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 8px 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .receipt-details {
+            padding: 30px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 16px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-row span:first-child {
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .detail-row span:last-child {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 17px;
+        }
+
+        .bill-breakdown {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .bill-breakdown h3 {
+            text-align: center;
+            color: #1e293b;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+
+        .bill-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .bill-table td {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 16px;
+        }
+
+        .bill-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .total-row {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white !important;
+            font-size: 18px;
+        }
+
+        .total-row td {
+            font-weight: 900;
+            padding: 20px !important;
+        }
+
+        .qr-section {
+            padding: 25px 30px;
+            text-align: center;
+            border-top: 2px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .qr-placeholder {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: 3px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 40px 20px;
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .receipt-footer {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, white 100%);
+            text-align: center;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .receipt-footer p {
+            margin: 12px 0;
+            color: #475569;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 15px;
+            padding: 25px 30px;
+            justify-content: center;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        .btn-receipt-download,
+        .btn-receipt-close {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .btn-receipt-download {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-receipt-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-receipt-close {
+            background: rgba(71, 85, 105, 0.1);
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-receipt-close:hover {
+            background: rgba(71, 85, 105, 0.2);
+            color: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Receipt Modal */
+        @media (max-width: 480px) {
+            .receipt-modal-content {
+                width: 95%;
+                max-height: 95vh;
+                border-radius: 16px;
+                margin: 20px;
+            }
+
+            .receipt-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 20px;
+                gap: 15px;
+            }
+
+            .hospital-logo {
+                align-self: center;
+            }
+
+            .receipt-details,
+            .bill-breakdown,
+            .receipt-footer {
+                padding: 20px;
+            }
+
+            .receipt-actions {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .btn-receipt-download,
+            .btn-receipt-close {
+                max-width: none;
+            }
+
+            .bill-table td {
+                padding: 12px 12px;
+                font-size: 15px;
+            }
+        }
+
+        .btn-download,
+        .btn-home-success {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .btn-home-success {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-home-success:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* ============ BUTTONS ============ */
+        .button-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-prev,
+        .btn-next,
+        .btn-submit {
+            padding: 18px 45px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.09);
+            color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-next,
+        .btn-submit {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            flex: 0 1 auto;
+            border-color: #3b82f6;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            min-width: 200px;
+        }
+
+        .btn-next:hover,
+        .btn-submit:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-next:disabled,
+        .btn-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ============ SUMMARY ============ */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(110, 231, 183, 0.1) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.35);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 16px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-item label {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .summary-item value {
+            color: white;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 6px 16px;
+            border-radius: 8px;
+        }
+
+        /* ============ SUCCESS MESSAGE ============ */
+        .success-message {
+            text-align: center;
+            padding: 80px 50px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .success-icon {
+            font-size: 120px;
+            margin-bottom: 35px;
+            animation: bounce 0.6s ease-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .success-message h2 {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-shadow: 0 4px 16px rgba(102, 126, 234, 0.25);
+        }
+
+        .success-message p {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 35px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+            border: 2px solid #3b82f6;
+            font-size: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5);
+        }
+
+        /* ============ AI CONFIRMATION DIALOG ============ */
+        .ai-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .ai-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .ai-modal-content {
+            background: rgba(31, 41, 55, 0.96);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 680px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            animation: slideUp 0.4s ease-out;
+            backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .ai-modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 18px;
+        }
+
+        .ai-modal-icon {
+            font-size: 48px;
+            animation: float 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .ai-modal-header h2 {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 28px;
+            margin: 0;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .ai-modal-header p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .risk-badge.low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .risk-badge.medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+
+        .risk-badge.high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .risk-badge.critical {
+            background: rgba(220, 38, 38, 0.2);
+            color: #dc2626;
+        }
+
+        .analysis-section {
+            margin: 24px 0;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            border-left: 5px solid rgba(102, 126, 234, 0.6);
+            backdrop-filter: blur(15px);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
+        }
+
+        .analysis-section h3 {
+            font-size: 14px;
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 14px 0;
+            font-weight: 850;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .analysis-item {
+            margin: 12px 0;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+        }
+
+        .analysis-item.warning {
+            color: #fca5a5;
+            font-weight: 700;
+        }
+
+        .analysis-item.success {
+            color: #86efac;
+            font-weight: 700;
+        }
+
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+
+        .recommendation-list li {
+            padding: 12px 0 12px 30px;
+            position: relative;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .ai-modal-buttons {
+            display: flex;
+            gap: 18px;
+            margin-top: 40px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.09);
+            color: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(15px);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-modal.confirm {
+            background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%);
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-modal.confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-modal.cancel:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(59, 130, 246, 0.2);
+            border-top-color: #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .confidence-bar {
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6 0%, #0891b2 100%);
+            transition: width 0.3s ease;
+        }
+
+        /* ============ TIME SLOT COMPARISON ============ */
+        .time-slot-item {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%);
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid linear-gradient(180deg, #0891b2 0%, #3b82f6 100%);
+            transition: all 0.25s ease-out;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(8, 145, 178, 0.2);
+            box-shadow: 0 4px 15px rgba(8, 145, 178, 0.12);
+        }
+
+        .time-slot-item:hover {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.18) 0%, rgba(59, 130, 246, 0.12) 100%);
+            box-shadow: 0 8px 25px rgba(8, 145, 178, 0.2);
+            transform: translateX(4px);
+            border-left-color: #06b6d4;
+        }
+
+        .time-slot-time {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 15px;
+        }
+
+        .time-slot-risk {
+            text-align: right;
+        }
+
+        .time-slot-risk strong {
+            font-size: 13px;
+            margin-right: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 4px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: rgba(31, 41, 55, 0.9);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 120px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05),
+                        0 -10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            opacity: 0.85;
+            margin: 10px 0;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 60vh;
+                padding: 70px 20px;
+            }
+
+            .hero-badge {
+                padding: 11px 22px;
+                font-size: 12px;
+                margin-bottom: 28px;
+            }
+
+            .hero-title {
+                font-size: 52px;
+                margin-bottom: 24px;
+                line-height: 1.15;
+            }
+
+            .hero-subtitle {
+                font-size: 16px;
+                margin-bottom: 45px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 14px;
+                margin-bottom: 60px;
+            }
+
+            .btn-primary-cta,
+            .btn-secondary-cta {
+                width: 100%;
+                padding: 16px 35px;
+                font-size: 15px;
+                border-radius: 13px;
+            }
+
+            .trust-badges {
+                grid-template-columns: 1fr;
+                padding: 50px 30px;
+                gap: 22px;
+                margin-top: 60px;
+                border-radius: 23px;
+            }
+
+            .trust-badge-card {
+                padding: 32px 28px;
+                border-radius: 17px;
+            }
+
+            .badge-icon {
+                font-size: 48px;
+                margin-bottom: 14px;
+            }
+
+            .badge-number {
+                font-size: 38px;
+                margin-bottom: 8px;
+            }
+
+            .badge-label {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+
+            .badge-description {
+                font-size: 13px;
+            }
+
+            .section-heading {
+                font-size: 40px;
+            }
+
+            .booking-form {
+                padding: 40px 20px;
+                border-radius: 25px;
+            }
+
+            .booking-header h1 {
+                font-size: 42px;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+
+            .section-title + p {
+                font-size: 15px;
+                margin-bottom: 25px;
+            }
+
+            .specialty-grid,
+            .doctor-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .time-slots-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 14px;
+                padding: 18px;
+                border-radius: 18px;
+            }
+
+            .steps-indicator {
+                gap: 12px;
+                margin-bottom: 40px;
+            }
+
+            .step-circle {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+
+            .step-label {
+                font-size: 12px;
+            }
+
+            .button-group {
+                flex-direction: row;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .btn-prev,
+            .btn-next,
+            .btn-submit {
+                padding: 15px 30px;
+                font-size: 15px;
+                min-width: auto;
+                flex: 1 1 auto;
+            }
+
+            .ai-modal-content {
+                max-width: 90vw;
+                max-height: 85vh;
+                padding: 30px;
+                border-radius: 20px;
+            }
+
+            .ai-modal-header {
+                margin-bottom: 20px;
+                gap: 15px;
+            }
+
+            .ai-modal-icon {
+                font-size: 40px;
+            }
+
+            .ai-modal-header h2 {
+                font-size: 22px;
+            }
+
+            .ai-modal-header p {
+                font-size: 13px;
+            }
+
+            .analysis-section {
+                padding: 16px;
+                margin: 14px 0;
+                border-radius: 12px;
+            }
+
+            .analysis-section h3 {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .analysis-item {
+                font-size: 14px;
+                margin: 8px 0;
+            }
+
+            .recommendation-list li {
+                padding: 10px 0 10px 25px;
+                font-size: 14px;
+            }
+
+            .ai-modal-buttons {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .btn-modal {
+                padding: 14px 20px;
+                font-size: 14px;
+                flex: 1;
+            }
+
+            .success-message {
+                padding: 60px 30px;
+            }
+
+            .success-icon {
+                font-size: 100px;
+                margin-bottom: 25px;
+            }
+
+            .success-message h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) {
+            .ai-modal-content {
+                max-height: 90vh;
+                max-width: 80vw;
+                padding: 15px;
+                border-radius: 14px;
+            }
+
+            .ai-modal-header {
+                margin-bottom: 10px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .ai-modal-icon {
+                font-size: 28px;
+            }
+
+            .ai-modal-header h2 {
+                font-size: 16px;
+            }
+
+            .ai-modal-header p {
+                font-size: 10px;
+                flex-basis: 100%;
+            }
+
+            .analysis-section {
+                padding: 10px;
+                margin: 6px 0;
+            }
+
+            .analysis-section h3 {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .analysis-item {
+                font-size: 11px;
+                margin: 4px 0;
+                line-height: 1.3;
+            }
+
+            .risk-badge {
+                padding: 3px 8px;
+                font-size: 9px;
+                margin-top: 4px;
+            }
+
+            .recommendation-list li {
+                padding: 4px 0 4px 18px;
+                font-size: 11px;
+                line-height: 1.2;
+            }
+
+            .recommendation-list li:before {
+                left: -2px;
+            }
+
+            .ai-modal-buttons {
+                gap: 8px;
+                margin-top: 12px;
+                flex-direction: row;
+            }
+
+            .btn-modal {
+                padding: 6px 10px;
+                font-size: 11px;
+                flex: 1;
+            }
+
+            .confidence-bar {
+                margin: 8px 0;
+                height: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                min-height: 75vh;
+                padding: 60px 16px;
+            }
+
+            .hero-badge {
+                padding: 10px 18px;
+                font-size: 11px;
+                margin-bottom: 25px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+                margin-bottom: 20px;
+                line-height: 1.2;
+            }
+
+            .hero-subtitle {
+                font-size: 15px;
+                margin-bottom: 40px;
+                line-height: 1.7;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 14px;
+                margin-bottom: 50px;
+            }
+
+            .btn-primary-cta,
+            .btn-secondary-cta {
+                width: 100%;
+                padding: 16px 24px;
+                font-size: 14px;
+                border-radius: 12px;
+            }
+
+            .trust-badges {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                gap: 18px;
+                margin-top: 50px;
+                border-radius: 20px;
+            }
+
+            .trust-badge-card {
+                padding: 25px 18px;
+                border-radius: 16px;
+            }
+
+            .badge-icon {
+                font-size: 44px;
+                margin-bottom: 12px;
+            }
+
+            .badge-number {
+                font-size: 32px;
+                margin-bottom: 6px;
+            }
+
+            .badge-label {
+                font-size: 14px;
+                margin-bottom: 6px;
+            }
+
+            .badge-description {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .booking-section-title {
+                margin: 50px 0 40px 0;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .section-eyebrow {
+                font-size: 12px;
+            }
+
+            .booking-container {
+                margin: 30px auto;
+            }
+
+            .booking-header h1 {
+                font-size: 36px;
+                margin-bottom: 15px;
+            }
+
+            .booking-header p {
+                font-size: 16px;
+            }
+
+            .booking-form {
+                padding: 30px 15px;
+                border-radius: 20px;
+            }
+
+            .section-title {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .section-title + p {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            .specialty-grid,
+            .doctor-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .time-slots-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 15px;
+                border-radius: 16px;
+            }
+
+            .time-slot {
+                padding: 16px 12px;
+                font-size: 14px;
+                border-radius: 14px;
+            }
+
+            .steps-indicator::before {
+                top: 24px;
+            }
+
+            .step-circle {
+                width: 48px;
+                height: 48px;
+                font-size: 16px;
+            }
+
+            .step-label {
+                font-size: 11px;
+            }
+
+            .form-group label {
+                font-size: 13px;
+                margin-bottom: 10px;
+            }
+
+            .form-group input[type="date"],
+            .form-group input[type="text"],
+            .form-group select {
+                padding: 14px 16px;
+                font-size: 15px;
+            }
+
+            .summary-box {
+                padding: 20px;
+                margin-bottom: 25px;
+            }
+
+            .summary-item {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .btn-prev,
+            .btn-next,
+            .btn-submit {
+                padding: 14px 20px;
+                font-size: 14px;
+                min-width: 100%;
+                flex: 1 1 auto;
+            }
+
+            .ai-modal-content {
+                max-width: 95vw;
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            .ai-modal-header {
+                gap: 12px;
+                margin-bottom: 15px;
+            }
+
+            .ai-modal-icon {
+                font-size: 36px;
+            }
+
+            .ai-modal-header h2 {
+                font-size: 20px;
+            }
+
+            .ai-modal-header p {
+                font-size: 12px;
+            }
+
+            .analysis-section {
+                padding: 14px;
+                margin: 12px 0;
+                border-radius: 10px;
+            }
+
+            .analysis-section h3 {
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+
+            .analysis-item {
+                font-size: 13px;
+                margin: 6px 0;
+            }
+
+            .recommendation-list li {
+                padding: 8px 0 8px 22px;
+                font-size: 13px;
+            }
+
+            .ai-modal-buttons {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .btn-modal {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            .success-message {
+                padding: 40px 20px;
+            }
+
+            .success-icon {
+                font-size: 80px;
+                margin-bottom: 20px;
+            }
+
+            .success-message h2 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .success-message p {
+                font-size: 14px;
+            }
+
+            .btn-home {
+                padding: 14px 30px;
+                font-size: 14px;
+                margin-top: 20px;
+            }
+
+            footer {
+                padding: 40px 15px;
+                margin-top: 80px;
+            }
+
+            footer p {
+                font-size: 13px;
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="nav-container">
+            <a href="sa_hospitals_login.html" class="logo">
+                <img src="hos.webp" alt="SA Hospitals Logo" class="logo-image" style="height: 60px; width: auto; object-fit: contain;">
+                <div class="logo-text">
+                    <h1>SA HOSPITALS</h1>
+                    <p>Healthcare Excellence</p>
+                </div>
+            </a>
+            <nav>
+                <a href="sa_hospitals_login.html">Home</a>
+                <a href="sa_hospitals_login.html#services">Services</a>
+                <a href="emergency-services.html">Emergency</a>
+                <a href="sa_hospitals_login.html#contact">Contact</a>
+            </nav>
+            <button class="btn-book" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>✨</span> AI-Powered Healthcare Solution
+            </div>
+            <h2 class="hero-title">Smart Hospital Appointment Booking</h2>
+            <p class="hero-subtitle">Intelligent scheduling with no-show risk prediction. Book your appointment in minutes with our AI-powered system that ensures reliability.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary-cta" onclick="document.querySelector('.booking-form').scrollIntoView({behavior: 'smooth'})">
+                    🎯 Book Appointment
+                </button>
+                <button class="btn-secondary-cta" onclick="alert('Learn more about our services')">
+                    📚 Learn More
+                </button>
+            </div>
+
+            <!-- TRUST BADGES -->
+            <div class="trust-badges">
+                <div class="trust-badge-card">
+                    <span class="badge-icon">🏥</span>
+                    <div class="badge-number">24/7</div>
+                    <div class="badge-label">Emergency Services</div>
+                    <div class="badge-description">Round-the-clock emergency medical care available</div>
+                </div>
+                <div class="trust-badge-card">
+                    <span class="badge-icon">👨‍⚕️</span>
+                    <div class="badge-number">200+</div>
+                    <div class="badge-label">Expert Doctors</div>
+                    <div class="badge-description">Highly qualified specialists across all fields</div>
+                </div>
+                <div class="trust-badge-card">
+                    <span class="badge-icon">🤖</span>
+                    <div class="badge-number">AI</div>
+                    <div class="badge-label">Smart Booking</div>
+                    <div class="badge-description">Predictive technology for better scheduling</div>
+                </div>
+                <div class="trust-badge-card">
+                    <span class="badge-icon">⭐</span>
+                    <div class="badge-number">4.9</div>
+                    <div class="badge-label">Patient Rating</div>
+                    <div class="badge-description">Trusted by thousands of satisfied patients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ BOOKING SECTION TITLE ============ -->
+    <div class="booking-section-title">
+        <p class="section-eyebrow">EASY BOOKING PROCESS</p>
+        <h2 class="section-heading">Start Your Appointment Journey</h2>
+    </div>
+
+    <!-- ============ MAIN BOOKING AREA ============ -->
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1>🤖 AI Appointment Booking</h1>
+            <p>Smart scheduling system powered by artificial intelligence</p>
+        </div>
+
+        <!-- ============ STEP INDICATOR ============ -->
+        <div class="steps-indicator">
+            <div class="step active" id="step1-indicator">
+                <div class="step-circle">1</div>
+                <div class="step-label">Symptom Intelligence</div>
+            </div>
+            <div class="step" id="step2-indicator">
+                <div class="step-circle">2</div>
+                <div class="step-label">Department Prediction</div>
+            </div>
+            <div class="step" id="step3-indicator">
+                <div class="step-circle">3</div>
+                <div class="step-label">Doctor Recommendation</div>
+            </div>
+            <div class="step" id="step4-indicator">
+                <div class="step-circle">4</div>
+                <div class="step-label">Smart Scheduling</div>
+            </div>
+            <div class="step" id="step5-indicator">
+                <div class="step-circle">5</div>
+                <div class="step-label">Instant Confirmation</div>
+            </div>
+            <div class="step" id="step6-indicator">
+                <div class="step-circle">6</div>
+                <div class="step-label">Health Suggestions</div>
+            </div>
+        </div>
+
+        <!-- ============ BOOKING FORM ============ -->
+        <form class="booking-form" onsubmit="return false;">
+            <!-- STEP 1: SYMPTOM INTELLIGENCE -->
+            <div class="form-section active" id="step1">
+                <h2 class="section-title">🏥 Describe Your Symptoms</h2>
+                <p>Tell us about your symptoms so our AI can analyze and recommend the best department</p>
+                
+                <div class="form-group">
+                    <label>Your Symptoms *</label>
+                    <textarea id="symptomInput" placeholder="e.g., I have been experiencing persistent chest pain and shortness of breath for the past 3 days..." rows="5" required></textarea>
+                    <small>The more details you provide, the better our AI analysis will be</small>
+                </div>
+
+                <div class="ai-analyzing" id="symptomAnalyzing" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>🤖 AI is analyzing your symptoms...</p>
+                </div>
+
+                <div class="ai-result" id="symptomResult" style="display: none;">
+                    <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px;">
+                        <p><strong>AI Analysis:</strong></p>
+                        <p id="symptomAnalysisText"></p>
+                    </div>
+                </div>
+
+                <div class="button-group" style="justify-content: flex-start; margin-top: 20px;">
+                    <button type="button" id="checkResultsBtn" class="btn-next" style="padding: 12px 28px; background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%); border: none; min-width: 280px;" onclick="analyzeSymptomsAndShowResults()">
+                        🤖 Check Results & Analyze Symptoms
+                    </button>
+                </div>
+
+<div id="departmentResultBox" style="display: none; margin-top: 25px; background: rgba(16, 185, 129, 0.15); border: 2px solid rgba(16, 185, 129, 0.4); border-radius: 16px; padding: 25px; text-align: center;">
+    <div style="font-size: 48px; margin-bottom: 15px;" id="assignedDeptIcon"></div>
+    <h3 style="margin: 10px 0; font-size: 28px; color: white;" id="assignedDeptName">Department Assigned</h3>
+    <p style="color: rgba(255,255,255,0.9); margin: 10px 0; font-size: 16px;" id="assignedDeptConfidence"></p>
+</div>
+<div id="symptomAnalysisDisplay" style="display: none; margin-top: 25px;"></div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-next" onclick="proceedToDepartmentStep()">Continue to Department Selection →</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: DEPARTMENT PREDICTION -->
+            <div class="form-section" id="step2">
+                <h2 class="section-title">🎯 AI-Predicted Department</h2>
+                <p>Based on your symptoms, our AI has identified the most suitable department for you</p>
+
+                <div class="ai-prediction-box" id="departmentPredictionBox" style="background: rgba(59, 130, 246, 0.08); border: 2px solid rgba(59, 130, 246, 0.3); padding: 25px; border-radius: 12px; margin-bottom: 25px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 15px;" id="departmentIcon"></div>
+                        <h3 style="margin: 10px 0; font-size: 28px;" id="departmentName"></h3>
+                        <p style="color: rgba(255,255,255,0.7); margin: 10px 0; font-size: 14px;">Confidence: <span id="departmentConfidence"></span></p>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 12px;" id="departmentDescription"></p>
+                    </div>
+                </div>
+
+                <div class="alternative-departments" id="alternativeDepartments"></div>
+
+                <div id="departmentDisplay" style="display: none; margin-bottom: 25px;"></div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="previousStep(2)">← Back</button>
+                    <button type="button" class="btn-next" onclick="nextStep(2)">Accept & Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: DOCTOR RECOMMENDATION -->
+            <div class="form-section" id="step3">
+                <h2 class="section-title">👨‍⚕️ AI-Recommended Doctor</h2>
+                <p>Our AI has selected the best available doctor based on specialization, experience, and ratings</p>
+
+                <div class="doctor-recommendation-box" id="doctorRecommendationBox" style="background: linear-gradient(135deg, #10b98133, #0596691a); border: 3px solid #10b981; padding: 35px; border-radius: 20px; margin-bottom: 30px; text-align: center; box-shadow: 0 20px 40px rgba(16, 185, 129, 0.3);">
+                    <div style="font-size: 80px; margin-bottom: 20px; color: #10b981;">✅</div>
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                        <div style="font-size: 36px; flex-shrink: 0;" id="recommendedDoctorAvatar">👩‍⚕️</div>
+                        <div>
+                            <h3 style="margin: 0 0 8px 0; font-size: 28px; font-weight: 900; color: white;" id="recommendedDoctorName">Dr. Sarah Johnson</h3>
+                            <p style="margin: 0; font-size: 18px; color: rgba(255,255,255,0.9); font-weight: 600;" id="recommendedDoctorSpecialty">Cardiology Specialist</p>
+                            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 15px;">
+                                <span style="background: rgba(249, 115, 22, 0.2); color: #f97316; padding: 8px 16px; border-radius: 25px; font-size: 14px; font-weight: 700;">⭐ 4.9 Rating</span>
+                                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 8px 16px; border-radius: 25px; font-size: 14px; font-weight: 700;">12 Years Exp</span>
+                            </div>
+                            <div id="recommendedDoctorSlot" style="margin-top: 20px; padding: 12px 20px; background: rgba(255,255,255,0.15); border-radius: 12px; font-size: 16px; color: white; font-weight: 600;">
+                                Next available: Tomorrow at 09:00 AM
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 25px; font-size: 20px; font-weight: 800; color: #10b981; text-transform: uppercase; letter-spacing: 1px;">AI RECOMMENDED ✓</div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="previousStep(3)">← Back</button>
+                    <button type="button" class="btn-next" onclick="goToStep4()" id="step3-next" style="background: linear-gradient(135deg, #3b82f6 0%, #0891b2 100%); border-color: #3b82f6; box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);">✅ Continue to Smart Scheduling →</button>
+                </div>
+            </div>
+
+            <script>
+                // Fix Step 3 -> Step 4 navigation immediately
+                function goToStep4() {
+                    console.log('✅ goToStep4() called - Doctor:', formData.doctor || 'Dr. Sarah Johnson');
+                    
+                    // Set doctor if not set
+                    if (!formData.doctor) {
+                        formData.doctor = document.getElementById('recommendedDoctorName')?.textContent || 'Dr. Sarah Johnson';
+                    }
+                    
+                    // Set optimized schedule display
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    const dateStr = tomorrow.toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'});
+                    
+                    document.getElementById('optimizedDate').textContent = dateStr;
+                    document.getElementById('optimizedTime').textContent = '9:00 AM';
+                    document.getElementById('optimizedScheduleBox').style.display = 'block';
+                    
+                    // Populate time slots NOW
+                    if (typeof populateTimeSlots === 'function') {
+                        populateTimeSlots();
+                    } else {
+                        console.error('populateTimeSlots not defined - defining fallback');
+                        window.populateTimeSlots = populateTimeSlotsFallback;
+                        populateTimeSlots();
+                    }
+                    
+                    // Show Step 4
+                    showStep(4);
+                    
+                    // Scroll smoothly
+                    setTimeout(() => {
+                        document.querySelector('.booking-container').scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }, 300);
+                    
+                    console.log('✅ Step 4 loaded successfully');
+                }
+
+                // Fallback populateTimeSlots if main one fails
+                function populateTimeSlotsFallback() {
+                    console.log('Using fallback populateTimeSlots');
+                    const container = document.getElementById('timeSlotContainer');
+                    container.innerHTML = '<div style="text-align:center;padding:40px;color:#3b82f6;">⏰ Smart slots loading...</div>';
+                }
+            </script>
+
+            <!-- STEP 4: SMART APPOINTMENT SCHEDULING -->
+            <div class="form-section" id="step4">
+                <h2 class="section-title">⏰ Smart Appointment Scheduling</h2>
+                <p>AI has optimized your appointment scheduling to minimize waiting time and maximize doctor availability</p>
+
+                <div id="optimizedScheduleBox" style="background: rgba(16, 185, 129, 0.1); border: 2px solid rgba(16, 185, 129, 0.3); padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                    <h4 style="margin-top: 0;">✨ AI-Optimized Schedule</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 12px; color: rgba(255,255,255,0.6);">📅 Date</div>
+                            <div id="optimizedDate" style="font-size: 18px; font-weight: bold; margin-top: 5px;"></div>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                            <div style="font-size: 12px; color: rgba(255,255,255,0.6);">⏱️ Time</div>
+                            <div id="optimizedTime" style="font-size: 18px; font-weight: bold; margin-top: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; margin-bottom: 20px; color: rgba(255,255,255,0.6);">Or select alternative time slots:</p>
+
+                <div id="timeSlotContainer" class="time-slots-container">
+                    <!-- Time slots will be populated here -->
+                </div>
+
+                <!-- Inline High-Risk Warning Box -->
+                <div id="highRiskWarning" class="high-risk-warning" style="display: none;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 28px;">⚠️</div>
+                        <div>
+    <h4 id="warningSlotTime" style="margin: 0; font-size: 20px; font-weight: 700; color: #d97706;">High No-Show Risk Warning</h4>
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 20px; line-height: 1.5; color: rgba(255,255,255,0.9);">
+                        This time slot has a higher probability of patient no-shows. You may still continue with the booking.
+                    </p>
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button onclick="proceedWithHighRisk()" class="btn-high-risk-proceed">Proceed Anyway</button>
+                        <button onclick="cancelHighRisk()" class="btn-high-risk-cancel">Cancel Selection</button>
+                    </div>
+                </div>
+
+                <div id="optimalSlotsDisplay" style="display: none; margin-bottom: 25px;"></div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="previousStep(4)">← Back</button>
+                    <button type="button" class="btn-next" onclick="nextStep(4)" id="step4-next" disabled>Continue →</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: INSTANT CONFIRMATION -->
+            <div class="form-section" id="step5">
+                <h2 class="section-title">✓ Review & Confirm Booking</h2>
+                <p>Review all your appointment details before final confirmation</p>
+
+                <!-- SUMMARY BEFORE CONFIRMATION -->
+                <div class="summary-box">
+                    <div class="summary-item">
+                        <label>🏥 Department:</label>
+                        <value id="summary-department">-</value>
+                    </div>
+                    <div class="summary-item">
+                        <label>👨‍⚕️ Doctor:</label>
+                        <value id="summary-doctor">-</value>
+                    </div>
+                    <div class="summary-item">
+                        <label>📅 Date:</label>
+                        <value id="summary-date">-</value>
+                    </div>
+                    <div class="summary-item">
+                        <label>⏰ Time:</label>
+                        <value id="summary-time">-</value>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="previousStep(5)">← Back</button>
+                    <button type="button" class="btn-submit" onclick="initiateAIConfirmation()" id="step5-submit">✓ Confirm Booking</button>
+                </div>
+            </div>
+
+            <!-- STEP 6: AI HEALTH SUGGESTIONS -->
+            <div class="form-section" id="step6">
+                <h2 class="section-title">💡 AI Health Suggestions</h2>
+                <p>Get personalized health advice and precautions before your visit</p>
+
+                <div id="healthSuggestionsBox" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(139, 92, 246, 0.15)); border-left: 4px solid #f97316; padding: 20px; border-radius: 12px; margin-bottom: 25px;">
+                    <div id="healthSuggestionsContent"></div>
+                </div>
+
+                <div id="healthSuggestionsDisplay" style="margin-bottom: 25px;"></div>
+
+                <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 25px;">
+                    <p><strong>📋 Pre-Visit Checklist:</strong></p>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Arrive 15 minutes before your appointment</li>
+                        <li>Bring a valid ID and insurance card</li>
+                        <li>Bring any medical records or test reports</li>
+                        <li>List any medications you're currently taking</li>
+                    </ul>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="previousStep(6)">← Back</button>
+                    <button type="button" class="btn-submit" onclick="completeBooking()">✓ Complete Booking & Close</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- AI CONFIRMATION MODAL -->
+    <div class="ai-modal" id="aiConfirmationModal">
+        <div class="ai-modal-content">
+            <div class="ai-modal-header">
+                <div class="ai-modal-icon">🤖</div>
+                <div>
+                    <h2>AI Analysis</h2>
+                    <p style="margin: 5px 0 0 0; color: #666; font-size: 14px;">Analyzing your booking...</p>
+                </div>
+            </div>
+
+            <div id="aiAnalysisContent">
+                <div style="text-align: center; padding: 20px;">
+                    <div class="loading-spinner"></div>
+                    <p style="margin-top: 15px; color: #666;">Running AI prediction model...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS BOOKING MODAL -->
+    <div class="success-modal" id="successBookingModal">
+        <div class="success-modal-content">
+            <div class="success-modal-header">
+                <div class="success-checkmark">✓</div>
+            </div>
+            
+            <!-- NEW: Booking Confirmed Banner -->
+            <div class="booking-confirmed-banner">
+                🎉 BOOKING CONFIRMED! 
+            </div>
+            <div class="success-modal-body">
+                <h2>Appointment Booked Successfully!</h2>
+                <p class="success-message">Your appointment has been confirmed</p>
+                
+                <div class="booking-id-section">
+                    <div class="booking-id-label">Booking ID</div>
+                    <div class="booking-id-value" id="bookingIdDisplay">APT-123456789</div>
+                    <button class="copy-id-btn" onclick="copyBookingId()">📋 Copy ID</button>
+                </div>
+
+                <div class="booking-details-section">
+                    <div class="detail-item">
+                        <span class="detail-icon">📅</span>
+                        <span class="detail-label">Date:</span>
+                        <span class="detail-value" id="successDate">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">⏰</span>
+                        <span class="detail-label">Time:</span>
+                        <span class="detail-value" id="successTime">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">👨‍⚕️</span>
+                        <span class="detail-label">Doctor:</span>
+                        <span class="detail-value" id="successDoctor">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">💊</span>
+                        <span class="detail-label">Treatment:</span>
+                        <span class="detail-value" id="successMedicine">-</span>
+                    </div>
+                </div>
+
+                <div class="confirmation-note">
+                    <p>📧 A confirmation email has been sent to your registered email address.</p>
+                    <p>Please arrive <strong>15 minutes</strong> before your appointment time.</p>
+                </div>
+
+                <!-- NEW: Bill Section -->
+                <div class="bill-section">
+                    <div class="bill-title">💰 Bill Summary</div>
+                    <div class="bill-item">
+                        <span class="bill-label">Consultation Fee</span>
+                        <span class="bill-amount">₹500</span>
+                    </div>
+                    <div class="bill-item">
+                        <span class="bill-label">GST (18%)</span>
+                        <span class="bill-amount">₹90</span>
+                    </div>
+                    <div class="bill-item">
+                        <span class="bill-label">TOTAL PAYABLE</span>
+                        <span class="bill-amount">₹590</span>
+                    </div>
+                </div>
+
+                <div class="success-modal-buttons">
+                    <button class="btn-download" onclick="showReceiptPreview()">📄 View & Download Receipt</button>
+                    <button class="btn-home-success" onclick="goHome()">← Back to Home</button>
+                </div>
+
+                <script>
+                    /**
+                     * Show receipt preview modal
+                     */
+                    function showReceiptPreview() {
+                        const modal = document.getElementById('receiptPreviewModal');
+                        const booking = window.currentBookingForDownload;
+                        
+                        if (!booking) {
+                            alert('Booking details not found');
+                            return;
+                        }
+
+                        // Populate receipt with booking data
+                        document.getElementById('previewBookingId').textContent = booking.bookingId;
+                        document.getElementById('previewDate').textContent = booking.displayDate || new Date(booking.date).toLocaleDateString('en-IN');
+                        document.getElementById('previewTime').textContent = booking.appointmentTime || booking.time || '09:00 AM';
+                        document.getElementById('previewDoctor').textContent = booking.doctor;
+                        document.getElementById('previewTreatment').textContent = booking.medicine || 'Consultation';
+                        document.getElementById('receiptGenerated').textContent = new Date().toLocaleString('en-IN');
+
+                        // Show modal
+                        modal.classList.add('show');
+                        
+                        console.log('Receipt preview shown for:', booking.bookingId);
+                    }
+
+                    /**
+                     * Close receipt preview
+                     */
+                    function closeReceiptPreview() {
+                        document.getElementById('receiptPreviewModal').classList.remove('show');
+                    }
+
+                    /**
+                     * Download receipt as PDF (using html2canvas + jsPDF)
+                     */
+                    function downloadReceipt() {
+                        const modalContent = document.querySelector('.receipt-modal-content');
+                        
+                        // Load libraries dynamically if not present
+                        if (typeof html2canvas === 'undefined') {
+                            const script1 = document.createElement('script');
+                            script1.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+                            script1.onload = function() {
+                                loadJSPDF();
+                            };
+                            document.head.appendChild(script1);
+                        } else {
+                            generatePDF();
+                        }
+
+                        function loadJSPDF() {
+                            const script2 = document.createElement('script');
+                            script2.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+                            script2.onload = generatePDF;
+                            document.head.appendChild(script2);
+                        }
+
+                        function generatePDF() {
+                            html2canvas(modalContent, {
+                                scale: 2,
+                                useCORS: true,
+                                backgroundColor: '#ffffff',
+                                width: modalContent.scrollWidth,
+                                height: modalContent.scrollHeight
+                            }).then(canvas => {
+                                const imgData = canvas.toDataURL('image/png');
+                                const { jsPDF } = window.jspdf;
+                                const pdf = new jsPDF({
+                                    orientation: 'p',
+                                    unit: 'mm',
+                                    format: 'a4'
+                                });
+
+                                const imgWidth = 210;
+                                const pageHeight = 295;
+                                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                                let heightLeft = imgHeight;
+
+                                let position = 10;
+                                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                                heightLeft -= pageHeight;
+
+                                while (heightLeft >= 0) {
+                                    position = heightLeft - imgHeight + 10;
+                                    pdf.addPage();
+                                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                                    heightLeft -= pageHeight;
+                                }
+
+                                pdf.save(`SA-Hospitals-Receipt-${document.getElementById('previewBookingId').textContent}.pdf`);
+                                closeReceiptPreview();
+                            }).catch(error => {
+                                console.error('PDF generation failed:', error);
+                                // Fallback: Download as HTML
+                                const booking = window.currentBookingForDownload;
+                                const receiptHTML = `
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SA Hospitals - Appointment Receipt</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #3b82f6, #0891b2); color: white; padding: 20px; border-radius: 10px 10px 0 0; }
+        .content { padding: 25px; border: 1px solid #e2e8f0; border-top: none; border-radius: 0 0 10px 10px; }
+        .detail-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; }
+        .detail-row:last-child { border-bottom: none; }
+        .bill-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .bill-table td { padding: 12px; text-align: left; }
+        .bill-table td:last-child { text-align: right; font-weight: bold; color: #059669; }
+        .total-row { background: #10b981; color: white; font-weight: bold; }
+        .receipt-id { background: rgba(59,130,246,0.2); padding: 8px; border-radius: 5px; font-family: monospace; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>SA HOSPITALS</h1>
+        <p>Healthcare Excellence | 24/7 Services</p>
+    </div>
+    <div class="content">
+        <h2 style="text-align: center; margin-bottom: 20px;">APPOINTMENT RECEIPT</h2>
+        <div style="text-align: center; margin-bottom: 25px;">
+            <div class="receipt-id">Booking ID: ${booking.bookingId}</div>
+        </div>
+        <div class="detail-row"><span>Date:</span> <span>${booking.displayDate || new Date(booking.date).toLocaleDateString('en-IN')}</span></div>
+        <div class="detail-row"><span>Time:</span> <span>${booking.appointmentTime || booking.time}</span></div>
+        <div class="detail-row"><span>Doctor:</span> <span>${booking.doctor}</span></div>
+        <div class="detail-row"><span>Treatment:</span> <span>${booking.medicine || 'Consultation'}</span></div>
+        
+        <table class="bill-table">
+            <tr><td>Consultation Fee</td><td>₹500</td></tr>
+            <tr><td>GST (18%)</td><td>₹90</td></tr>
+            <tr class="total-row"><td>TOTAL PAYABLE</td><td>₹590</td></tr>
+        </table>
+        
+        <div style="margin-top: 25px; padding: 15px; background: #f0f9ff; border-radius: 8px; font-size: 14px;">
+            <strong>Important:</strong> Please arrive 15 minutes early. Bring valid ID.
+            <br><br>Generated: ${new Date().toLocaleString('en-IN')}
+            <br>Thank you for choosing SA Hospitals! 🌟
+        </div>
+    </div>
+</body>
+</html>`;
+                                const blob = new Blob([receiptHTML], { type: 'text/html' });
+                                const url = URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = `SA-Hospitals-Receipt-${booking.bookingId}.html`;
+                                a.click();
+                                URL.revokeObjectURL(url);
+                            });
+                        }
+                    }
+
+                    // Close receipt modal on overlay click
+                    document.querySelector('.receipt-modal-overlay').addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            closeReceiptPreview();
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- NEW: RECEIPT PREVIEW MODAL (VISIBLE RECEIPT) -->
+    <div class="receipt-modal" id="receiptPreviewModal">
+        <div class="receipt-modal-overlay">
+            <div class="receipt-modal-content">
+                <div class="receipt-header">
+                    <div class="hospital-logo">
+                        <img src="hos.webp" alt="SA Hospitals" style="width: 80px; height: 80px; object-fit: contain;">
+                    </div>
+                    <div class="hospital-info">
+                        <h1>SA HOSPITALS</h1>
+                        <p>Healthcare Excellence | 24/7 Emergency Services</p>
+                        <p>📞 +91-XXXXXXXXXX | 📧 info@sahospitals.com</p>
+                    </div>
+                </div>
+                
+                <div class="receipt-title">
+                    <h2>APPOINTMENT RECEIPT</h2>
+                    <div class="receipt-id" id="previewBookingId">APT-XXXXXXXXX</div>
+                </div>
+
+                <div class="receipt-details">
+                    <div class="detail-row">
+                        <span>📅 Appointment Date:</span>
+                        <span id="previewDate">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>⏰ Time:</span>
+                        <span id="previewTime">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>👨‍⚕️ Doctor:</span>
+                        <span id="previewDoctor">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span>💊 Treatment:</span>
+                        <span id="previewTreatment">-</span>
+                    </div>
+                </div>
+
+                <div class="bill-breakdown">
+                    <h3>💰 Bill Breakdown</h3>
+                    <table class="bill-table">
+                        <tr>
+                            <td>Consultation Fee</td>
+                            <td>₹500</td>
+                        </tr>
+                        <tr>
+                            <td>GST (18%)</td>
+                            <td>₹90</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td><strong>TOTAL PAYABLE</strong></td>
+                            <td><strong>₹590</strong></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="qr-section">
+                    <div class="qr-placeholder">
+                        📱 QR Code for Digital Verification
+                        <br><small>Scan to verify appointment</small>
+                    </div>
+                </div>
+
+                <div class="receipt-footer">
+                    <p><strong>Important:</strong> Please arrive 15 minutes early. Bring valid ID.</p>
+                    <p>Generated on: <span id="receiptGenerated"></span></p>
+                    <p>Thank you for choosing SA Hospitals! 🌟</p>
+                </div>
+
+                <div class="receipt-actions">
+                    <button class="btn-receipt-download" onclick="downloadReceipt()">📥 Download Receipt</button>
+                    <button class="btn-receipt-close" onclick="closeReceiptPreview()">✕ Close Preview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>&copy; 2026 SA Hospitals. All rights reserved.</p>
+        <p>Intelligent Appointment Booking | AI-Powered Healthcare</p>
+    </footer>
+
+    <!-- AI MODEL SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.0.0"></script>
+    <script src="modules/doctor-module.js"></script>
+    <script src="modules/patient-module.js"></script>
+    <script src="modules/ai-prediction.js"></script>
+    <script src="ai-config.js"></script>
+    <script src="ai-model.js"></script>
+    <script src="booking-analyzer.js"></script>
+    <script src="ai-utils.js"></script>
+    <script src="ai-smart-booking-models.js"></script>
+
+    <!-- Verify models loaded -->
+    <script>
+        // Check if models loaded immediately
+        console.log('Verifying AI models loaded...');
+        setTimeout(function() {
+            const allLoaded = (
+                typeof window.SymptomIntelligenceAI !== 'undefined' &&
+                typeof window.DepartmentPredictionAI !== 'undefined' &&
+                typeof window.DoctorRecommendationAI !== 'undefined' &&
+                typeof window.SmartSchedulingAI !== 'undefined' &&
+                typeof window.HealthSuggestionAI !== 'undefined'
+            );
+            console.log('All AI models loaded successfully:', allLoaded);
+            if (!allLoaded) {
+                console.error('Some AI models failed to load:', {
+                    SymptomIntelligenceAI: typeof window.SymptomIntelligenceAI,
+                    DepartmentPredictionAI: typeof window.DepartmentPredictionAI,
+                    DoctorRecommendationAI: typeof window.DoctorRecommendationAI,
+                    SmartSchedulingAI: typeof window.SmartSchedulingAI,
+                    HealthSuggestionAI: typeof window.HealthSuggestionAI
+                });
+            }
+        }, 100);
+    </script>
+
+    <script>
+        // Doctor database organized by specialty
+
+
+        // Time slots for booking
+        const timeSlots = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', 
+                          '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+
+        // Form state
+        let formData = {
+            date: '',
+            doctor: '',
+            medicine: '',
+            time: ''
+        };
+
+        // Fallback doctors data for Step 3 - Dr. Sarah Johnson as AI recommended
+        const fallbackDoctors = [
+            {
+                name: 'Dr. Sarah Johnson',
+                specialty: 'Cardiology',
+                experience: '12 years',
+                rating: 4.9,
+                image: '👩‍⚕️',
+                nextSlot: 'Tomorrow at 09:00 AM'
+            }
+        ];
+
+        // Populate Step 3 with recommended doctor (always show Dr. Sarah Johnson)
+        function populateStep3Doctors(department) {
+            console.log('Populating Step 3 doctors for department:', department);
+            
+            // Use fallback (Dr. Sarah Johnson) - always shows
+            const topDoctor = fallbackDoctors[0];
+            
+            // Doctor box is now static HTML, but confirm visible + set formData
+            document.getElementById('doctorRecommendationBox').style.display = 'block';
+            document.getElementById('step3-next').disabled = false;
+            
+            // Auto-set doctor in formData
+            formData.doctor = topDoctor.name;
+            formData.doctorSpecialty = topDoctor.specialty;
+            formData.doctorExperience = topDoctor.experience;
+            
+            console.log('Step 3 populated:', topDoctor);
+        }
+
+        // selectRecommendedDoctor function (if onclick still exists)
+        function selectRecommendedDoctor() {
+            formData.doctor = 'Dr. Sarah Johnson';
+            document.getElementById('step3-next').disabled = false;
+            console.log('Recommended doctor selected');
+        }
+
+        // Update selectDoctor to work with new structure
+        function selectDoctor(doctorName, element) {
+            document.querySelectorAll('.doctor-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            formData.doctor = doctorName;
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Page initialized');
+            console.log('AI Models loaded:', {
+                SymptomIntelligenceAI: typeof SymptomIntelligenceAI,
+                DepartmentPredictionAI: typeof DepartmentPredictionAI,
+                DoctorRecommendationAI: typeof DoctorRecommendationAI,
+                SmartSchedulingAI: typeof SmartSchedulingAI,
+                HealthSuggestionAI: typeof HealthSuggestionAI
+            });
+            
+            // Show first step
+            showStep(1);
+            
+            // Add event listener for symptom textarea
+            const symptomInput = document.getElementById('symptomInput');
+            if (symptomInput) {
+                symptomInput.addEventListener('input', function() {
+                    const checkResultsBtn = document.getElementById('checkResultsBtn');
+                    if (checkResultsBtn) {
+                        checkResultsBtn.style.display = this.value.trim().length > 10 ? 'block' : 'none';
+                    }
+                });
+            }
+        });
+
+        // Step management - NEW AI FLOW
+        function nextStep(currentStep) {
+            console.log('nextStep called with step:', currentStep);
+            
+            if (currentStep === 2) {
+                // From step 2 (Departments) to step 3 (Doctors) - Use predicted department if none selected
+                formData.selectedDepartment = formData.selectedDepartment || formData.predictedDepartment || 'General Medicine';
+                showStep(3); // This will call populateStep3Doctors via showStep(3)
+            } else if (currentStep === 3) {
+                // From step 3 (Doctors) to step 4 (Scheduling)
+                if (!formData.doctor) {
+                    alert('Please select a doctor');
+                    return;
+                }
+                generateOptimalSlots();
+            } else if (currentStep === 4) {
+                // From step 4 (Scheduling) to step 5 (Review)
+                if (!formData.appointmentDate || !formData.appointmentTime) {
+                    alert('Please select an appointment slot');
+                    return;
+                }
+                showStep(5);
+                updateBookingSummary();
+            } else if (currentStep === 5) {
+                // From step 5 (Review) to step 6 (Health Suggestions)
+                generateHealthSuggestions();
+            } else if (currentStep === 6) {
+                // Final confirmation
+                proceedToConfirmation();
+            }
+        }
+
+        function previousStep(currentStep) {
+            showStep(currentStep - 1);
+        }
+
+        function showStep(stepNumber) {
+            console.log('showStep called with step:', stepNumber);
+            
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show requested section
+            const targetSection = document.getElementById('step' + stepNumber);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                console.log('Step ' + stepNumber + ' section found and activated');
+            } else {
+                console.error('Step ' + stepNumber + ' section not found!');
+                return;
+            }
+
+            // Populate specific step content - ALWAYS populate Step 3
+            if (stepNumber === 3) {
+                const dept = formData.selectedDepartment || 'Cardiology';
+                populateStep3Doctors(dept);
+            }
+
+            // Update step indicator
+            document.querySelectorAll('.step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < stepNumber) {
+                    step.classList.add('completed');
+                } else if (index + 1 === stepNumber) {
+                    step.classList.add('active');
+                }
+            });
+
+            // Scroll to top of form
+            setTimeout(() => {
+                document.querySelector('.booking-form').scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        function validateStep1() {
+            const date = document.getElementById('appointmentDate').value;
+            if (!date) {
+                alert('Please select a date');
+                return false;
+            }
+            return true;
+        }
+
+        function populateDoctors() {
+            const doctorList = document.getElementById('doctorList');
+            doctorList.innerHTML = '';
+
+            const doctors = getAllDoctors();
+            
+            doctors.forEach(doctor => {
+                const doctorCard = document.createElement('div');
+                doctorCard.className = 'doctor-card';
+                doctorCard.innerHTML = `
+                    <div class="doctor-avatar">${doctor.avatar}</div>
+                    <div class="doctor-name">${doctor.name}</div>
+                    <div class="doctor-specialty">${doctor.specialty}</div>
+                `;
+                doctorCard.onclick = function() {
+                    selectDoctor(doctor.name, this);
+                };
+                doctorList.appendChild(doctorCard);
+            });
+        }
+
+        function selectDoctor(doctorName, element) {
+            // Remove previous selection
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection
+            element.classList.add('selected');
+            formData.doctor = doctorName;
+
+            // Enable next button
+            document.getElementById('step2-next').disabled = false;
+        }
+
+        function selectMedicine(medicineName, icon, element) {
+            // Remove previous selection
+            document.querySelectorAll('.specialty-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection
+            element.classList.add('selected');
+            formData.medicine = medicineName;
+
+            // Enable next button
+            document.getElementById('step3-next').disabled = false;
+        }
+
+// ✅ FIXED: EXACT 6 Smart Slots (10:00 AM corrected)
+        const smartSlots = [
+            {
+                time: '9:00 AM',
+                noShowRisk: 'Low',
+                reliability: 'High',
+                compliance: 'Best compliance',
+                riskClass: 'low-risk',
+                color: '#10b981'
+            },
+            {
+                time: '10:00 AM', 
+                noShowRisk: 'Medium',
+                reliability: 'Good',
+                compliance: '',
+                riskClass: 'med-risk',
+                color: '#f59e0b'
+            },
+            {
+                time: '11:00 AM',
+                noShowRisk: 'Medium',
+                reliability: 'Moderate',
+                compliance: '',
+                riskClass: 'med-risk', 
+                color: '#f59e0b'
+            },
+            {
+                time: '12:00 PM',
+                noShowRisk: 'High',
+                reliability: '',
+                compliance: 'Lower compliance',
+                riskClass: 'high-risk',
+                color: '#ef4444'
+            },
+            {
+                time: '2:00 PM',
+                noShowRisk: 'Low',
+                reliability: '',
+                compliance: 'Reliable slot',
+                riskClass: 'low-risk',
+                color: '#10b981'
+            },
+            {
+                time: '3:00 PM',
+                noShowRisk: 'High',
+                reliability: '',
+                compliance: 'Risky slot',
+                riskClass: 'high-risk',
+                color: '#ef4444'
+            }
+        ];
+
+
+        /**
+         * Populate time slots with EXACT 6 example cards (Phase 2 Complete)
+         */
+        function populateTimeSlots() {
+            console.log('✅ Phase 2: Populating EXACT 6 smart slots');
+            const container = document.getElementById('timeSlotContainer');
+            if (!container) {
+                console.error('timeSlotContainer not found');
+                return;
+            }
+            
+            container.innerHTML = ''; // Clear existing
+            
+            smartSlots.forEach((slot, index) => {
+                const slotDiv = document.createElement('div');
+                slotDiv.className = `time-slot ${slot.riskClass}`;
+                slotDiv.dataset.slotIndex = index;
+                slotDiv.style.cursor = 'pointer';
+                slotDiv.style.borderLeft = `4px solid ${slot.color}`;
+                
+                slotDiv.innerHTML = `
+                    <div style="font-size: 20px; font-weight: 900; margin-bottom: 8px; line-height: 1.2;">
+                        ${slot.time}
+                    </div>
+                    <div style="font-size: 13px; margin-bottom: 4px; opacity: 0.9;">
+                        No-show risk: <strong style="color: ${slot.color};">${slot.noShowRisk}</strong>
+                    </div>
+                    <div style="font-size: 13px; opacity: 0.85;">
+                        Reliability: <strong>${slot.reliability || slot.compliance}</strong>
+                    </div>
+                `;
+                
+                // Enhanced click handler for card selection
+                slotDiv.addEventListener('click', function() {
+                    selectSmartSlot(slot, slotDiv);
+                });
+                
+                container.appendChild(slotDiv);
+            });
+            
+            console.log('✅ 6 exact smart slots populated');
+        }
+
+        /**
+         * Select smart time slot with highlighting (Phase 2)
+         */
+/**
+         * ✅ FIXED: Smart slot selection with proper formData + inline high-risk handling + DATE VALIDATION
+         */
+function selectSmartSlot(slot, element) {
+    console.log('✅ Slot clicked:', slot.time, slot.noShowRisk);
+    
+    // Remove previous selection
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    
+    // CRITICAL FIX: Always set BOTH date fields first with validation
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    formData.appointmentDate = tomorrow.toISOString().split('T')[0];
+    formData.date = formData.appointmentDate;  // Consistency fix
+    
+    // NEW: Add readable formatted date and validation
+    formData.readableDate = tomorrow.toLocaleDateString('en-US', { 
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+    });
+    
+    // VALIDATION: Ensure dates are valid
+    const dateObj = new Date(formData.appointmentDate);
+    if (isNaN(dateObj.getTime()) || !formData.appointmentDate || !formData.date) {
+        console.error('🚨 DATE VALIDATION FAILED - Resetting to tomorrow');
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        formData.appointmentDate = tomorrow.toISOString().split('T')[0];
+        formData.date = formData.appointmentDate;
+        formData.readableDate = tomorrow.toLocaleDateString('en-US', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+        });
+    }
+    
+    console.log('✅ Dates set & validated:', {
+        isoDate: formData.appointmentDate,
+        readableDate: formData.readableDate,
+        dateObjValid: !isNaN(new Date(formData.appointmentDate).getTime())
+    });
+    
+    // Set time and slot
+    formData.selectedSlot = slot;
+    formData.appointmentTime = slot.time;
+    
+    // Visual selection
+    element.classList.add('selected');
+    
+    // Enable next button for ALL slots
+    document.getElementById('step4-next').disabled = false;
+    
+    if (slot.noShowRisk === 'High') {
+        // High-risk: Show inline warning
+        showHighRiskWarning(slot, element);
+    } else {
+        console.log('✅ Low/Medium slot selected:', {
+            time: formData.appointmentTime, 
+            date: formData.appointmentDate,
+            readableDate: formData.readableDate
+        });
+    }
+}
+
+
+        // Add CSS for warning buttons
+        const style = document.createElement('style');
+        style.textContent = `
+            .btn-high-risk-proceed:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+            }
+            .btn-high-risk-cancel:hover {
+                background: rgba(255,255,255,0.2);
+                border-color: rgba(255,255,255,0.5);
+                transform: translateY(-2px);
+            }
+        `;
+        document.head.appendChild(style);
+
+        /**
+         * Show high-risk warning modal for risky slots (Phase 3)
+         */
+        function showHighRiskWarning(slot) {
+            if (confirm(`⚠ This time slot (${slot.time}) has a higher probability of patient no-shows. You may still continue with the booking.\n\nProceed anyway?`)) {
+                document.getElementById('step4-next').disabled = false;
+            } else {
+                // Reset selection if user cancels
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                delete formData.selectedSlot;
+                delete formData.appointmentTime;
+                document.getElementById('step4-next').disabled = true;
+            }
+        }
+
+        /**
+         * Get no-show risk factor for a specific time slot
+         */
+        function getTimeSlotRiskFactor(time) {
+            const hour = parseInt(time.split(':')[0]);
+            
+            // Morning slots have lower no-show risk
+            if (hour >= 9 && hour < 12) {
+                return -5; // -5% no-show risk for morning (people wake up early)
+            }
+            // Afternoon slots have higher no-show risk  
+            else if (hour >= 14 && hour < 17) {
+                return 8; // +8% no-show risk for afternoon (work conflicts, delays)
+            }
+            return 0;
+        }
+
+        /**
+         * Get risk level name for time slot
+         */
+        function getTimeSlotRiskLevel(riskFactor) {
+            if (riskFactor <= -3) return '✅ High Reliability';
+            if (riskFactor <= 0) return '✓ Good Reliability';
+            if (riskFactor <= 5) return '⚠ Average Risk';
+            return '⚠ Higher Risk';
+        }
+
+        /**
+         * Get risk color for time slot
+         */
+        function getTimeSlotRiskColor(riskFactor) {
+            if (riskFactor <= -3) return '#06b6d4'; // Bright Cyan - Best Compliance
+            if (riskFactor <= 0) return '#84cc16';  // Lime
+            if (riskFactor <= 5) return '#f59e0b'; // Amber
+            return '#a78bfa'; // Purple/Violet - Lower Compliance
+        }
+
+        /**
+         * Get visual risk indicator for time slot
+         */
+        function getTimeSlotRiskIndicator(riskFactor) {
+            if (riskFactor <= -3) return 'Best Compliance ★★★★★';
+            if (riskFactor <= 0) return 'Good Compliance ★★★★';
+            if (riskFactor <= 5) return 'Average Compliance ★★★';
+            return 'Lower Compliance ★★';
+        }
+
+        /**
+         * Select a time slot
+         */
+        function selectTimeSlot(time, riskFactor, riskLevel, riskColor, element) {
+            // Remove previous selection
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+
+            // Mark selected slot
+            if (element) {
+                element.classList.add('selected');
+            }
+            formData.time = time;
+
+            // Show risk information
+            const riskInfo = document.getElementById('timeSlotRiskInfo');
+            const riskIndicator = document.getElementById('riskIndicator');
+            
+            const baseRisk = calculateBaseNoShowRisk(formData);
+            const timeAdjustment = riskFactor;
+            const finalRisk = Math.min(Math.max(baseRisk + timeAdjustment, 10), 85);
+            
+            riskIndicator.innerHTML = `
+                <strong style="color: ${riskColor};">⏰ ${time}</strong> - ${riskLevel}<br>
+                <span style="font-size: 14px; opacity: 0.8; margin-top: 6px; display: block;">
+                    Expected No-Show Risk: <strong style="color: ${riskColor};">${finalRisk}%</strong>
+                </span>
+            `;
+            riskInfo.style.display = 'block';
+
+            // Enable next button
+            document.getElementById('step4-next').disabled = false;
+        }
+
+        /**
+         * Calculate base no-show risk for the appointment
+         */
+        function calculateBaseNoShowRisk(booking) {
+            const dayOfWeek = new Date(booking.date).getDay();
+            const doctorRiskFactor = getDoctoRiskFactor(booking.doctor);
+            const medicineRiskFactor = getMedicineRiskFactor(booking.medicine);
+            
+            let baseRisk = 25;
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                baseRisk += 15;
+            }
+            baseRisk += doctorRiskFactor + medicineRiskFactor;
+            
+            return Math.min(Math.max(baseRisk, 10), 85);
+        }
+
+        function updateSummary() {
+            const dateObj = new Date(formData.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            document.getElementById('summary-date').textContent = formattedDate;
+            document.getElementById('summary-time').textContent = formData.time;
+            document.getElementById('summary-doctor').textContent = formData.doctor;
+            document.getElementById('summary-medicine').textContent = formData.medicine;
+        }
+
+        /**
+         * Update booking summary for new AI flow
+         */
+function updateBookingSummary() {
+    // NORMALIZED: Use readableDate if available, else validate & format
+    let readableDate = formData.readableDate;
+    let dateObj;
+    
+    if (!readableDate || !formData.appointmentDate || !formData.date) {
+        // Validate & set from selectSmartSlot data
+        dateObj = new Date(formData.appointmentDate || formData.date || '');
+        if (isNaN(dateObj.getTime())) {
+            console.warn('📅 Date invalid in summary - using tomorrow fallback');
+            dateObj = new Date();
+            dateObj.setDate(dateObj.getDate() + 1);
+            formData.appointmentDate = dateObj.toISOString().split('T')[0];
+            formData.date = formData.appointmentDate;
+        }
+        readableDate = dateObj.toLocaleDateString('en-US', { 
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+        });
+        formData.readableDate = readableDate; // Cache for consistency
+    }
+    
+    const summaryDepartment = document.getElementById('summary-department');
+    const summaryDoctor = document.getElementById('summary-doctor');
+    const summaryDate = document.getElementById('summary-date');
+    const summaryTime = document.getElementById('summary-time');
+    
+    if (summaryDepartment) summaryDepartment.textContent = formData.selectedDepartment || formData.predictedDepartment || '-';
+    if (summaryDoctor) summaryDoctor.textContent = formData.doctor || '-';
+    if (summaryDate) summaryDate.textContent = readableDate;
+    if (summaryTime) summaryTime.textContent = formData.appointmentTime || '-';
+    
+    console.log('✅ Summary NORMALIZED:', { readableDate, appointmentTime: formData.appointmentTime });
+}
+
+        /**
+         * Initiate AI confirmation process
+         */
+        async function initiateAIConfirmation() {
+            const modal = document.getElementById('aiConfirmationModal');
+            modal.classList.add('show');
+
+            const bookingDetails = {
+                date: formData.date,
+                doctor: formData.doctor,
+                medicine: formData.medicine,
+                time: formData.time,
+                timestamp: new Date(formData.date).getTime()
+            };
+
+            try {
+                // Run AI analysis for no-show prediction
+                const analysis = await analyzeNoShowRisk(bookingDetails);
+                displayAIAnalysis(analysis, bookingDetails);
+            } catch (error) {
+                console.error('AI analysis error:', error);
+                displayAIAnalysisError(bookingDetails);
+            }
+        }
+
+        /**
+         * AI Analysis for No-Show Risk Prediction
+         */
+        async function analyzeNoShowRisk(bookingDetails) {
+            // Simulate AI prediction model (in real scenario, this would call TensorFlow.js model)
+            const dayOfWeek = new Date(bookingDetails.date).getDay();
+            const doctorRiskFactor = getDoctoRiskFactor(bookingDetails.doctor);
+            const medicineRiskFactor = getMedicineRiskFactor(bookingDetails.medicine);
+            const timeSlotRiskFactor = getTimeSlotRiskFactor(bookingDetails.time);
+            
+            // Calculate base no-show risk (0-100)
+            let baseRisk = 25; // Base 25% no-show rate
+            
+            // Adjust by day of week (weekends have higher no-show)
+            if (dayOfWeek === 0 || dayOfWeek === 6) {
+                baseRisk += 15;
+            }
+            
+            // Adjust by doctor's reliability
+            baseRisk += doctorRiskFactor;
+            
+            // Adjust by medicine type
+            baseRisk += medicineRiskFactor;
+            
+            // Adjust by time slot (morning slots better, afternoon slots worse)
+            baseRisk += timeSlotRiskFactor;
+            
+            // Cap at reasonable values
+            const noShowRisk = Math.min(Math.max(baseRisk, 10), 85);
+            
+            // Generate alternative slots with lower risk
+            const alternativeSlots = generateAlternativeSlots(bookingDetails, noShowRisk);
+            
+            return {
+                noShowRisk: noShowRisk,
+                riskLevel: getRiskLevel(noShowRisk),
+                riskColor: getRiskColor(noShowRisk),
+                doctor: bookingDetails.doctor,
+                medicine: bookingDetails.medicine,
+                date: bookingDetails.date,
+                time: bookingDetails.time,
+                recommendations: getRecommendations(noShowRisk, bookingDetails.medicine),
+                alternativeSlots: alternativeSlots,
+                canBook: true, // Always allow booking but with warnings
+                confidence: 85
+            };
+        }
+
+        /**
+         * Get doctor-specific risk factor
+         */
+        function getDoctoRiskFactor(doctorName) {
+            // Some doctors have better patient compliance
+            const reliableDoctors = ['Dr. Rajesh Kumar', 'Dr. Priya Sharma', 'Dr. Vikram Rao'];
+            if (reliableDoctors.includes(doctorName)) {
+                return -8; // Reduce risk for reliable doctors
+            }
+            return 5; // Neutral risk
+        }
+
+        /**
+         * Get medicine/treatment type risk factor
+         */
+        function getMedicineRiskFactor(medicine) {
+            const riskFactors = {
+                'General Checkup': -5,      // Low risk - routine
+                'Consultation': -3,          // Low risk - planned
+                'Vaccination': 5,            // Medium risk - sometimes skip
+                'Blood Test': 8,             // Medium-high risk
+                'X-Ray': 12,                 // High risk - often delayed
+                'ECG': 15                    // High risk - cardiac patients often reschedule
+            };
+            return riskFactors[medicine] || 0;
+        }
+
+        /**
+         * Determine risk level from score
+         */
+        function getRiskLevel(score) {
+            if (score < 20) return 'Very Low';
+            if (score < 35) return 'Low';
+            if (score < 50) return 'Medium';
+            if (score < 70) return 'High';
+            return 'Very High';
+        }
+
+        /**
+         * Get risk color
+         */
+        function getRiskColor(risk) {
+            if (risk < 20) return '#10b981';  // Green
+            if (risk < 35) return '#84cc16';  // Lime
+            if (risk < 50) return '#f59e0b';  // Amber
+            if (risk < 70) return '#ef4444';  // Red
+            return '#dc2626';                 // Dark Red
+        }
+
+        /**
+         * Generate alternative time slots
+         */
+        function generateAlternativeSlots(bookingDetails, currentRisk) {
+            const alternatives = [];
+            const daysToCheck = [1, 2, 3]; // Next 3 days
+            
+            for (const dayOffset of daysToCheck) {
+                const newDate = new Date(bookingDetails.date);
+                newDate.setDate(newDate.getDate() + dayOffset);
+                const dayOfWeek = newDate.getDay();
+                
+                // Weekdays have lower no-show risk
+                let risk = 20;
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    risk += 15;
+                }
+                
+                // Morning slots are more reliable than afternoon
+                const timeSlots = [
+                    { time: '09:00', riskDelta: -5 },
+                    { time: '10:00', riskDelta: -3 },
+                    { time: '14:00', riskDelta: 3 },
+                    { time: '15:00', riskDelta: 5 }
+                ];
+                
+                timeSlots.forEach(slot => {
+                    const slotRisk = Math.max(15, risk + slot.riskDelta);
+                    alternatives.push({
+                        date: newDate.toISOString().split('T')[0],
+                        time: slot.time,
+                        risk: slotRisk,
+                        level: getRiskLevel(slotRisk),
+                        improvement: Math.round(currentRisk - slotRisk)
+                    });
+                });
+            }
+            
+            // Sort by lowest risk
+            return alternatives.sort((a, b) => a.risk - b.risk).slice(0, 5);
+        }
+
+        /**
+         * Get AI recommendations based on risk
+         */
+        function getRecommendations(risk, medicine) {
+            const recommendations = [];
+            
+            if (risk < 35) {
+                recommendations.push({
+                    type: 'success',
+                    text: '✓ This is a reliable appointment slot with low cancellation risk'
+                });
+            } else if (risk < 50) {
+                recommendations.push({
+                    type: 'warning',
+                    text: '⚠ Moderate no-show risk detected. Consider earlier time slots for better reliability'
+                });
+            } else {
+                recommendations.push({
+                    type: 'warning',
+                    text: '⚠ High no-show risk detected. We recommend checking alternative slots below'
+                });
+                recommendations.push({
+                    type: 'warning',
+                    text: '💡 Morning appointments (9-11 AM) have highest completion rates'
+                });
+            }
+            
+            // Medicine-specific tips
+            if (medicine === 'X-Ray' || medicine === 'ECG') {
+                recommendations.push({
+                    type: 'info',
+                    text: '📝 ' + medicine + ' appointments require pre-registration. Arrive 15 minutes early'
+                });
+            }
+            
+            recommendations.push({
+                type: 'info',
+                text: '📱 You will receive SMS and email reminders 24 hours before appointment'
+            });
+            
+            return recommendations;
+        }
+
+        function displayAIAnalysis(analysis, bookingDetails) {
+            const contentDiv = document.getElementById('aiAnalysisContent');
+
+            // Determine if warning needed
+            const isHighRisk = analysis.noShowRisk > 50;
+
+            let html = `
+                <div class="analysis-section">
+                    <h3>🤖 AI No-Show Risk Analysis</h3>
+                    <div style="display: flex; align-items: center; gap: 20px; margin: 20px 0;">
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 5px;">PREDICTED NO-SHOW RISK</div>
+                            <div style="font-size: 48px; font-weight: 900; color: ${analysis.riskColor}; line-height: 1;">
+                                ${analysis.noShowRisk}%
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 12px; color: #999; margin-bottom: 5px;">RISK LEVEL</div>
+                            <div style="font-size: 24px; font-weight: 800; color: ${analysis.riskColor};">
+                                ${analysis.riskLevel}
+                            </div>
+                            <div style="font-size: 12px; color: #666; margin-top: 8px;">
+                                Confidence: ${analysis.confidence}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Show appointment details
+            html += `
+                <div class="analysis-section">
+                    <h3>📋 Appointment Details</h3>
+                    <div class="analysis-item"><strong>📅 Date:</strong> ${new Date(bookingDetails.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+                    <div class="analysis-item"><strong>⏰ Time:</strong> ${bookingDetails.time} <span style="color: #999; font-size: 12px;">${getTimeSlotRiskLevel(getTimeSlotRiskFactor(bookingDetails.time))}</span></div>
+                    <div class="analysis-item"><strong>👨‍⚕️ Doctor:</strong> ${bookingDetails.doctor}</div>
+                    <div class="analysis-item"><strong>💊 Treatment:</strong> ${bookingDetails.medicine}</div>
+                </div>
+            `;
+
+            // Show AI recommendations
+            html += `
+                <div class="analysis-section">
+                    <h3>💡 AI Recommendations</h3>
+            `;
+            
+            analysis.recommendations.forEach(rec => {
+                const bgColor = rec.type === 'success' ? 'rgba(16, 185, 129, 0.1)' : 
+                               rec.type === 'warning' ? 'rgba(239, 68, 68, 0.1)' : 
+                               'rgba(59, 130, 246, 0.1)';
+                const textColor = rec.type === 'success' ? '#10b981' : 
+                                rec.type === 'warning' ? '#ef4444' : 
+                                '#3b82f6';
+                
+                html += `
+                    <div style="background: ${bgColor}; border-left: 4px solid ${textColor}; padding: 12px 16px; border-radius: 8px; margin: 10px 0; color: ${textColor}; font-weight: 600;">
+                        ${rec.text}
+                    </div>
+                `;
+            });
+            
+            html += `</div>`;
+
+            // Show alternative slots if high risk
+            if (isHighRisk && analysis.alternativeSlots.length > 0) {
+                html += `
+                    <div class="analysis-section">
+                        <h3>🔄 Recommended Alternative Slots</h3>
+                        <p style="font-size: 13px; color: #999; margin-bottom: 15px;">These slots have lower no-show risk:</p>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                `;
+                
+                analysis.alternativeSlots.slice(0, 4).forEach((slot, idx) => {
+                    const slotDate = new Date(slot.date);
+                    const improvement = slot.improvement > 0 ? `↓ ${slot.improvement}% better` : '';
+                    html += `
+                        <div onclick="selectAlternativeSlot('${slot.date}', '${slot.time}')" style="
+                            background: rgba(255, 255, 255, 0.08);
+                            border: 2px solid ${slot.risk < 35 ? '#10b981' : '#f59e0b'};
+                            padding: 15px;
+                            border-radius: 10px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: center;
+                        " onmouseover="this.style.background='rgba(102, 126, 234, 0.2)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'">
+                            <div>
+                                <div style="font-weight: 700; margin-bottom: 5px;">
+                                    ${slotDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} at ${slot.time}
+                                </div>
+                                <div style="font-size: 12px; color: #999;">No-show risk: ${slot.risk}% (${slot.level})</div>
+                            </div>
+                            <div style="font-size: 12px; color: ${slot.risk < 35 ? '#10b981' : '#f59e0b'}; font-weight: 700;">
+                                ${improvement}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div></div>`;
+            }
+
+            // Buttons
+            html += `
+                <div class="ai-modal-buttons">
+                    <button class="btn-modal cancel" onclick="closeAIModal()">← Back</button>
+                    <button class="btn-modal confirm" onclick="confirmBookingAfterAI()">
+                        ${analysis.noShowRisk > 50 ? '⚠ Proceed Anyway' : '✓ Confirm Booking'}
+                    </button>
+                </div>
+            `;
+
+            contentDiv.innerHTML = html;
+        }
+
+        /**
+         * Select alternative slot
+         */
+        function selectAlternativeSlot(date, time) {
+            formData.date = date;
+            // Time is not used in current flow but can be extended
+            alert(`Slot updated to ${new Date(date).toLocaleDateString()} at ${time}. Please review and confirm.`);
+            closeAIModal();
+            updateSummary();
+            showStep(4);
+        }
+
+        /**
+         * Display error if AI analysis fails
+         */
+        function displayAIAnalysisError(bookingDetails) {
+            const contentDiv = document.getElementById('aiAnalysisContent');
+
+            contentDiv.innerHTML = `
+                <div class="analysis-section" style="border-left-color: #f59e0b;">
+                    <h3>⚠️ Analysis Processing</h3>
+                    <div class="analysis-item" style="margin-bottom: 20px;">
+                        AI model is still initializing. Your booking can proceed safely.
+                    </div>
+                    <div class="analysis-item" style="color: #86efac;">✓ Appointment details are ready</div>
+                    <div class="analysis-item" style="color: #fca5a5;">📧 Confirmation will be sent to your email</div>
+                </div>
+                <div class="analysis-section">
+                    <h3>📋 Your Appointment</h3>
+                    <div class="analysis-item"><strong>📅 Date:</strong> ${new Date(bookingDetails.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+                    <div class="analysis-item"><strong>⏰ Time:</strong> ${bookingDetails.time}</div>
+                    <div class="analysis-item"><strong>👨‍⚕️ Doctor:</strong> ${bookingDetails.doctor}</div>
+                    <div class="analysis-item"><strong>💊 Treatment:</strong> ${bookingDetails.medicine}</div>
+                </div>
+                <div class="ai-modal-buttons">
+                    <button class="btn-modal cancel" onclick="closeAIModal()">← Back</button>
+                    <button class="btn-modal confirm" onclick="confirmBookingAfterAI()">✓ Complete Booking</button>
+                </div>
+            `;
+        }
+
+        /**
+         * Close AI confirmation modal
+         */
+        function closeAIModal() {
+            const modal = document.getElementById('aiConfirmationModal');
+            modal.classList.remove('show');
+        }
+
+        /**
+         * Confirm booking after AI analysis
+         */
+        function confirmBookingAfterAI(bookingDetailsStr) {
+            try {
+                closeAIModal();
+                
+                // Generate unique booking ID with timestamp
+                const timestamp = new Date().getTime().toString(36).toUpperCase();
+                const random = Math.random().toString(36).substr(2, 6).toUpperCase();
+                const bookingId = `APT-${timestamp}-${random}`;
+                
+                const bookingDetails = {
+                    date: formData.date,
+                    doctor: formData.doctor,
+                    medicine: formData.medicine,
+                    time: formData.time,
+                    bookingId: bookingId,
+                    bookedAt: new Date().toISOString()
+                };
+
+                console.log('Booking confirmed:', bookingDetails);
+
+                // Save booking to history
+                if (typeof aiPredictor !== 'undefined' && aiPredictor) {
+                    aiPredictor.saveBooking(bookingDetails);
+                }
+
+                // Store booking details
+                localStorage.setItem('lastBooking', JSON.stringify(bookingDetails));
+                
+                // Also add to booking history array
+                let bookingHistory = JSON.parse(localStorage.getItem('bookingHistory') || '[]');
+                bookingHistory.push(bookingDetails);
+                localStorage.setItem('bookingHistory', JSON.stringify(bookingHistory));
+
+                // Display success popup
+                setTimeout(() => {
+                    showSuccessBookingModal(bookingDetails);
+                }, 500);
+                
+            } catch (error) {
+                console.error('Error confirming booking:', error);
+            }
+        }
+
+        function confirmBooking() {
+            // Legacy function kept for compatibility
+            initiateAIConfirmation();
+        }
+
+        /**
+         * Show attractive success booking modal
+         */
+        function showSuccessBookingModal(bookingDetails) {
+            const modal = document.getElementById('successBookingModal');
+            
+            // NORMALIZED: Use formData.readableDate first for consistency
+            const displayDate = formData.readableDate || 
+                              (new Date(formData.appointmentDate || formData.date || '').toLocaleDateString('en-US', { 
+                                  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+                              }));
+            
+            // Update modal content w/ normalized dates
+            document.getElementById('bookingIdDisplay').textContent = bookingDetails.bookingId;
+            document.getElementById('successDate').textContent = displayDate;
+            document.getElementById('successTime').textContent = formData.appointmentTime || bookingDetails.time;
+            document.getElementById('successDoctor').textContent = formData.doctor || bookingDetails.doctor;
+            document.getElementById('successMedicine').textContent = bookingDetails.medicine || formData.medicine || 'Consultation';
+            
+            // Show modal with animation
+            modal.classList.add('show');
+            
+            // Store normalized booking for download
+            window.currentBookingForDownload = {
+                ...bookingDetails,
+                displayDate: displayDate,
+                appointmentTime: formData.appointmentTime
+            };
+            console.log('✅ Success modal populated w/ normalized dates:', { displayDate });
+        }
+
+        /**
+         * Copy booking ID to clipboard
+         */
+        function copyBookingId() {
+            const bookingId = document.getElementById('bookingIdDisplay').textContent;
+            navigator.clipboard.writeText(bookingId).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                btn.style.background = 'rgba(16, 185, 129, 0.3)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'rgba(16, 185, 129, 0.2)';
+                }, 2000);
+            });
+        }
+
+        /**
+         * Download confirmation details as text file
+         */
+        function downloadConfirmation() {
+            const booking = window.currentBookingForDownload;
+            if (!booking) return;
+            
+            const dateObj = new Date(booking.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const content = `
+APPOINTMENT CONFIRMATION
+========================================
+
+Booking ID: ${booking.bookingId}
+
+Appointment Details:
+- Date: ${formattedDate}
+- Time: ${booking.time}
+- Doctor: ${booking.doctor}
+- Treatment: ${booking.medicine}
+
+Important Notes:
+- Please arrive 15 minutes before your appointment time
+- Bring all necessary medical documents
+- In case of cancellation, please notify 24 hours in advance
+- For any queries, contact: +1-800-HOSPITAL
+
+Confirmation sent at: ${new Date().toLocaleString()}
+
+Thank you!
+SA Hospitals
+            `.trim();
+            
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(content));
+            element.setAttribute('download', `Appointment_${booking.bookingId}.txt`);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+
+        /**
+         * Go back to home page
+         */
+        function goHome() {
+            window.location.href = 'sa_hospitals_login.html';
+        }
+
+        function showSuccessMessage(booking) {
+            const form = document.querySelector('.booking-form');
+            form.innerHTML = `
+                <div class="success-message">
+                    <div class="success-icon">✅</div>
+                    <h2>Appointment Confirmed!</h2>
+                    <p style="font-size: 18px; margin-top: 20px;">Your appointment has been successfully booked</p>
+                    
+                    <div class="summary-box" style="text-align: left; margin-top: 30px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                        <div class="summary-item">
+                            <label>📋 Booking ID:</label>
+                            <value>${booking.bookingId}</value>
+                        </div>
+                        <div class="summary-item">
+                            <label>📅 Date:</label>
+                            <value>${new Date(booking.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</value>
+                        </div>
+                        <div class="summary-item">
+                            <label>⏰ Time:</label>
+                            <value>${booking.time}</value>
+                        </div>
+                        <div class="summary-item">
+                            <label>👨‍⚕️ Doctor:</label>
+                            <value>${booking.doctor}</value>
+                        </div>
+                        <div class="summary-item">
+                            <label>💊 Treatment:</label>
+                            <value>${booking.medicine}</value>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 25px; color: #666; font-size: 15px;">A confirmation email has been sent to your registered email address. Please arrive 15 minutes before your appointment.</p>
+
+                    <a href="sa_hospitals_login.html" class="btn-home">← Back to Home</a>
+                </div>
+            `;
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+
+// ====== HELPER FUNCTIONS ======
+        
+        /**
+         * Convert numeric confidence to user-friendly text
+         */
+        function getConfidenceText(confidence) {
+            // Handle undefined, null, or NaN values
+            if (confidence === undefined || confidence === null || isNaN(confidence)) {
+                return '✓ Recommended';
+            }
+            
+            const confValue = Math.round(confidence);
+            
+            if (confValue >= 85) {
+                return `⭐⭐⭐⭐⭐ Highly Recommended (${confValue}%)`;
+            } else if (confValue >= 70) {
+                return `⭐⭐⭐⭐ Very Good Match (${confValue}%)`;
+            } else if (confValue >= 55) {
+                return `⭐⭐⭐ Good Match (${confValue}%)`;
+            } else if (confValue >= 40) {
+                return `⭐⭐ Possible Match (${confValue}%)`;
+            } else if (confValue > 0) {
+                return `⭐ Alternative (${confValue}%)`;
+            } else {
+                return '✓ Recommended';
+            }
+        }
+
+        // ====== AI INTEGRATION FUNCTIONS ======
+        
+        /**
+         * Analyze symptoms from user input and call AI model
+         */
+async function analyzeSymptomsAndShowResults() {
+            const symptomInput = document.getElementById('symptomInput');
+            const symptoms = symptomInput.value.trim();
+            
+            if (!symptoms) {
+                alert('Please enter your symptoms');
+                return;
+            }
+
+            // Show loading state
+            const btn = document.getElementById('checkResultsBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<div class="loading-spinner" style="width:16px;height:16px;margin-right:8px;display:inline-block;"></div>Analyzing...';
+            }
+
+            // Show analyzing indicator
+            document.getElementById('symptomAnalyzing').style.display = 'block';
+
+            try {
+                // Store symptoms first
+                formData.symptoms = symptoms;
+
+                // Call aiPredictor for enhanced department prediction
+                let predictedResult = {predicted: {dept: 'General Medicine', confidence: 75, icon: '⚕️'}, top3: []};
+                if (typeof window.aiPredictor !== 'undefined' && window.aiPredictor.predictDepartment) {
+                    predictedResult = window.aiPredictor.predictDepartment(symptoms);
+                }
+
+                const { predicted, top3 } = predictedResult;
+                const predictedDepartment = predicted.dept;
+                const confidence = predicted.confidence;
+                const icon = predicted.icon;
+
+                // Store prediction
+                formData.predictedDepartment = predictedDepartment;
+                formData.departmentResult = predictedResult;
+                formData.top3Departments = top3;
+
+                console.log('AI Symptom Analysis:', { predictedDepartment, confidence, top3 });
+
+                // Hide analyzing
+                document.getElementById('symptomAnalyzing').style.display = 'none';
+
+                // Show predicted department result box
+                document.getElementById('assignedDeptIcon').textContent = icon;
+                document.getElementById('assignedDeptName').textContent = predictedDepartment;
+                document.getElementById('assignedDeptConfidence').textContent = `${confidence}% Confidence Match`;
+                document.getElementById('departmentResultBox').style.display = 'block';
+
+                // Show TOP 3 departments
+                displayTop3Departments(top3);
+
+                // Update button to proceed
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '✓ Proceed to Department Selection →';
+                    btn.onclick = proceedToDepartmentStep;
+                }
+
+            } catch (error) {
+                document.getElementById('symptomAnalyzing').style.display = 'none';
+                console.error('Symptom Analysis Error:', error);
+                
+                // Fallback
+                const fallbackResult = {
+                    predicted: {dept: 'General Medicine', confidence: 75, icon: '⚕️'},
+                    top3: []
+                };
+                formData.departmentResult = fallbackResult;
+                
+                document.getElementById('assignedDeptIcon').textContent = '⚕️';
+                document.getElementById('assignedDeptName').textContent = 'General Medicine';
+                document.getElementById('assignedDeptConfidence').textContent = '75% Confidence Match';
+                document.getElementById('departmentResultBox').style.display = 'block';
+                
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '✓ Proceed to Department Selection →';
+                    btn.onclick = proceedToDepartmentStep;
+                }
+            }
+        }
+
+        /**
+         * Display Top 3 Recommended Departments
+         */
+        function displayTop3Departments(top3) {
+            const analysisDisplay = document.getElementById('symptomAnalysisDisplay');
+            if (!analysisDisplay || !top3 || top3.length === 0) return;
+
+            let html = `
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #3b82f6; margin-bottom: 15px; font-size: 18px;">🏆 Top 3 Recommended Departments</h4>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            `;
+
+            top3.forEach((dept, index) => {
+                const confidenceBarWidth = Math.min(dept.score, 100);
+                const colorClass = dept.score >= 80 ? 'high' : dept.score >= 60 ? 'medium' : 'low';
+                
+                html += `
+                    <div style="
+                        flex: 1;
+                        min-width: 200px;
+                        background: rgba(255,255,255,0.06);
+                        border: 2px solid ${dept.score >= 80 ? '#10b981' : dept.score >= 60 ? '#f59e0b' : 'rgba(255,255,255,0.2)'};
+                        padding: 18px;
+                        border-radius: 12px;
+                        transition: all 0.3s;
+                    " onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 10px 30px rgba(16,185,129,0.3)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                            <span style="font-size: 28px;">${dept.icon}</span>
+                            <div>
+                                <div style="font-weight: bold; font-size: 16px;">${dept.dept}</div>
+                                <div style="font-size: 22px; font-weight: 900; color: ${dept.score >= 80 ? '#10b981' : dept.score >= 60 ? '#f59e0b' : '#94a3b8'};">
+                                    ${dept.score}%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="confidence-bar" style="background: rgba(255,255,255,0.1); height: 6px; border-radius: 3px; overflow: hidden; margin-top: 8px;">
+                            <div class="confidence-fill" style="height: 100%; width: ${confidenceBarWidth}%; background: linear-gradient(90deg, ${dept.score >= 80 ? '#10b981' : dept.score >= 60 ? '#f59e0b' : '#94a3b8'}, ${dept.score >= 80 ? '#059669' : dept.score >= 60 ? '#d97706' : '#64748b'}); transition: width 1s ease;"></div>
+                        </div>
+                        <div style="font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 8px;">
+                            ${getConfidenceText(dept.score)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            analysisDisplay.innerHTML = html;
+            analysisDisplay.style.display = 'block';
+        }
+
+        /**
+         * Proceed to Step 2 (Department Selection)
+         */
+        function proceedToDepartmentStep() {
+            if (!formData.departmentResult) {
+                alert('Please analyze symptoms first');
+                return;
+            }
+            showStep(2);
+        }
+
+        /**
+         * Show department result in box
+         */
+        function showDepartmentResult(result) {
+            document.getElementById('assignedDeptIcon').textContent = result.icon || '🏥';
+            document.getElementById('assignedDeptName').textContent = result.dept || 'General Medicine';
+            document.getElementById('assignedDeptConfidence').textContent = `${result.confidence || 75}% Confidence Match`;
+            document.getElementById('departmentResultBox').style.display = 'block';
+            formData.departmentResult = result;
+        }
+
+        function displayAutoPredictedDepartment(department, bestDoctor) {
+            const predictionBox = document.getElementById('departmentPredictionBox');
+            const departmentIcon = document.getElementById('departmentIcon');
+            const departmentName = document.getElementById('departmentName');
+            const departmentConfidence = document.getElementById('departmentConfidence');
+            const departmentDescription = document.getElementById('departmentDescription');
+
+            const icons = {
+                'Cardiology': '❤️',
+                'Neurology': '🧠',
+                'Orthopedics': '🦴',
+                'Pediatrics': '👶',
+                'Dermatology': '🩹',
+                'General Medicine': '⚕️'
+            };
+
+            departmentIcon.textContent = icons[department] || '🏥';
+            departmentName.textContent = department;
+            departmentConfidence.textContent = '92% Confidence';
+            departmentDescription.textContent = `AI recommends ${department} based on your symptoms. ${bestDoctor ? `Top doctor: ${bestDoctor.name}` : ''}`;
+
+            predictionBox.style.display = 'block';
+            predictionBox.classList.add('predicted');
+
+            // Remove manual continue button, auto-enable next
+            const continueBtn = document.querySelector('#step1 .btn-next');
+            if (continueBtn) continueBtn.style.display = 'none';
+        }
+
+        /**
+         * Display symptom analysis results
+         */
+        function displaySymptomAnalysis(analysis, symptoms) {
+            const analysisDisplay = document.getElementById('symptomAnalysisDisplay');
+            if (!analysisDisplay) return;
+
+            let html = `
+                <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.08)); border-left: 5px solid #3b82f6; padding: 20px; border-radius: 12px; margin-top: 15px;">
+                    <h4 style="margin-top: 0; color: #3b82f6; margin-bottom: 12px;">📊 AI Symptom Analysis Results</h4>
+                    <div style="font-size: 15px; color: rgba(255,255,255,0.9); line-height: 1.8;">
+                        ${analysis.analysis || ''}
+            `;
+
+            if (analysis.scores) {
+                html += `<br><br><strong style="color: #10b981;">Recommended Departments:</strong><br>`;
+                const topDepts = Object.entries(analysis.scores)
+                    .sort((a, b) => b[1].score - a[1].score)
+                    .slice(0, 3);
+                
+                topDepts.forEach(([dept, data]) => {
+                    const scorePercent = Math.round(data.score || 0);
+                    const scoreDisplay = scorePercent > 0 ? `${scorePercent}% Match` : 'Possible';
+                    html += `<div style="margin-top: 8px; padding: 8px 12px; background: rgba(255,255,255,0.05); border-radius: 6px; border-left: 3px solid #10b981;">• <strong>${dept}</strong> - ${scoreDisplay}</div>`;
+                });
+            }
+
+            html += `
+                    </div>
+                </div>
+            `;
+
+            analysisDisplay.innerHTML = html;
+            analysisDisplay.style.display = 'block';
+        }
+
+        /**
+         * Proceed to department selection step
+         */
+        function proceedToDepartmentStep() {
+            if (!formData.departmentResult) {
+                alert('Please click "Check Results" first to see assigned department');
+                return;
+            }
+            // Pass prediction to Step 2
+            displayAutoPredictedDepartment(formData.predictedDepartment);
+            showStep(2);
+        }
+
+        /**
+         * Predict department based on symptoms
+         */
+        function predictDepartment() {
+            if (!formData.symptomAnalysis) {
+                alert('Please analyze symptoms first');
+                return;
+            }
+
+            try {
+                if (typeof DepartmentPredictionAI === 'undefined') {
+                    console.error('DepartmentPredictionAI model not loaded');
+                    alert('AI model not loaded');
+                    return;
+                }
+
+                const prediction = DepartmentPredictionAI.predict(formData.symptomAnalysis.scores);
+                console.log('Department prediction:', prediction);
+
+                formData.departmentPrediction = prediction;
+
+                // Display predicted departments
+                displayDepartmentPrediction(prediction);
+
+                showStep(3);
+
+            } catch (error) {
+                console.error('Error predicting department:', error);
+                alert('Error predicting department');
+            }
+        }
+
+        /**
+         * Display department prediction
+         */
+        function displayDepartmentPrediction(prediction) {
+            const deptDisplay = document.getElementById('departmentDisplay');
+            if (!deptDisplay) return;
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
+            
+            if (prediction.departments && prediction.departments.length > 0) {
+                prediction.departments.forEach(dept => {
+                    const icon = dept.icon || '🏥';
+                    html += `
+                        <div style="
+                            background: rgba(102, 126, 234, 0.1);
+                            border: 2px solid rgba(102, 126, 234, 0.3);
+                            padding: 15px;
+                            border-radius: 8px;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        " onclick="selectDepartment('${dept.name}', this)">
+                            <div style="font-size: 24px; margin-bottom: 8px;">${icon}</div>
+                            <div style="font-weight: bold; margin-bottom: 4px;">${dept.name}</div>
+                            <div style="font-size: 12px; color: #666;">${dept.description || ''}</div>
+                            <div style="font-size: 11px; color: #999; margin-top: 6px;">${getConfidenceText(dept.confidence)}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += '</div>';
+            deptDisplay.innerHTML = html;
+        }
+
+        /**
+         * Select department from prediction
+         */
+        function selectDepartment(deptName, element) {
+            // Remove previous selection
+            const container = element.parentElement;
+            container.querySelectorAll('div').forEach(el => {
+                if (el.style.borderColor) {
+                    el.style.borderColor = 'rgba(102, 126, 234, 0.3)';
+                    el.style.background = 'rgba(102, 126, 234, 0.1)';
+                }
+            });
+
+            // Select this one
+            element.style.borderColor = '#3b82f6';
+            element.style.background = 'rgba(59, 130, 246, 0.2)';
+
+            formData.selectedDepartment = deptName;
+            console.log('Selected department:', deptName);
+        }
+
+        /**
+         * Recommend doctors for selected department
+         */
+        function recommendDoctors() {
+            if (!formData.selectedDepartment) {
+                alert('Please select a department first');
+                return;
+            }
+
+            try {
+                if (typeof DoctorRecommendationAI === 'undefined') {
+                    console.error('DoctorRecommendationAI model not loaded');
+                    alert('AI model not loaded');
+                    return;
+                }
+
+                // Get doctors for the selected department
+                const departmentDoctors = doctorsData[formData.selectedDepartment] || [];
+                
+                const recommendations = DoctorRecommendationAI.recommend(
+                    formData.selectedDepartment,
+                    departmentDoctors
+                );
+
+                formData.doctorRecommendations = recommendations;
+                console.log('Doctor recommendations:', recommendations);
+
+                displayDoctorRecommendations(recommendations);
+                showStep(4);
+
+            } catch (error) {
+                console.error('Error recommending doctors:', error);
+                alert('Error recommending doctors');
+            }
+        }
+
+        /**
+         * Display recommended doctors
+         */
+        function displayDoctorRecommendations(recommendations) {
+            const docDisplay = document.getElementById('recommendedDoctorsDisplay');
+            if (!docDisplay) return;
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 12px;">';
+
+            recommendations.forEach((doc, idx) => {
+                const ratingStars = '⭐'.repeat(Math.round(doc.rating)) + 
+                                   '☆'.repeat(5 - Math.round(doc.rating));
+                
+                html += `
+                    <div style="
+                        background: rgba(16, 185, 129, 0.1);
+                        border: 2px solid rgba(16, 185, 129, 0.3);
+                        padding: 15px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                    " onclick="selectDoctor2('${doc.name}', this)">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <div style="font-weight: bold; font-size: 16px; margin-bottom: 6px;">${doc.avatar} ${doc.name}</div>
+                                <div style="font-size: 12px; color: #666; margin-bottom: 6px;">
+                                    ${doc.specialty} • ${doc.experience} years experience
+                                </div>
+                                <div style="font-size: 13px; color: #f59e0b; margin-bottom: 6px;">
+                                    ${ratingStars} (${doc.rating}/5)
+                                </div>
+                                <div style="font-size: 11px; color: #999;">
+                                    ${doc.appointments} appointments • ${doc.satisfaction}% satisfaction
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 18px; font-weight: bold; color: #10b981;">
+                                    ${Math.round(doc.score * 100)}%
+                                </div>
+                                <div style="font-size: 10px; color: #666;">Match</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            docDisplay.innerHTML = html;
+        }
+
+        /**
+         * Select doctor from recommendations
+         */
+        function selectDoctor2(doctorName, element) {
+            // Remove previous selection
+            const container = element.parentElement;
+            container.querySelectorAll('div[style*="border"]').forEach(el => {
+                if (el.style.borderColor) {
+                    el.style.borderColor = 'rgba(16, 185, 129, 0.3)';
+                    el.style.background = 'rgba(16, 185, 129, 0.1)';
+                }
+            });
+
+            // Select this one
+            element.style.borderColor = '#10b981';
+            element.style.background = 'rgba(16, 185, 129, 0.2)';
+
+            formData.doctor = doctorName;
+            console.log('Selected doctor:', doctorName);
+        }
+
+        /**
+         * Generate optimal appointment slots
+         */
+        function goToStep4() {
+            // Ensure doctor is set from recommendation
+            if (!formData.doctor) {
+                formData.doctor = document.getElementById('recommendedDoctorName').textContent || 'Dr. Sarah Johnson';
+            }
+            
+            console.log('✅ Moving to Step 4 - Doctor:', formData.doctor);
+            
+            // Populate Step 4 content
+            document.getElementById('optimizedDate').textContent = 'Tomorrow';
+            document.getElementById('optimizedTime').textContent = '09:00 AM';
+            document.getElementById('optimizedScheduleBox').style.display = 'block';
+            
+            // Ensure time slots are populated
+            if (typeof populateTimeSlots === 'function') {
+                populateTimeSlots();
+            }
+            
+            // Update step indicator and show Step 4
+            showStep(4);
+            
+            // Scroll to form
+            setTimeout(() => {
+                document.querySelector('.booking-form').scrollIntoView({ behavior: 'smooth' });
+            }, 200);
+        }
+
+
+        /**
+         * Display optimal appointment slots
+         */
+        function displayOptimalSlots(slots) {
+            const slotsDisplay = document.getElementById('optimalSlotsDisplay');
+            if (!slotsDisplay) return;
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+
+            slots.slice(0, 10).forEach(slot => {
+                const waitTimeColor = slot.waitMinutes < 20 ? '#10b981' : 
+                                     slot.waitMinutes < 40 ? '#f59e0b' : '#ef4444';
+                
+                html += `
+                    <div style="
+                        background: rgba(255, 255, 255, 0.05);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        padding: 12px;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        transition: all 0.3s;
+                    " onclick="selectSlot('${slot.date}', '${slot.time}', this)">
+                        <div>
+                            <div style="font-weight: bold;">
+                                ${new Date(slot.date).toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric'})} at ${slot.time}
+                            </div>
+                            <div style="font-size: 12px; color: #999; margin-top: 4px;">
+                                Wait time: <strong style="color: ${waitTimeColor};">${slot.waitMinutes} min</strong>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 12px; color: #10b981; font-weight: bold;">
+                                ${slot.optimalityScore}% optimal
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            slotsDisplay.innerHTML = html;
+        }
+
+        /**
+         * Select appointment slot
+         */
+        function selectSlot(date, time, element) {
+            // Remove previous selection
+            const container = element.parentElement;
+            container.querySelectorAll('div[style*="border"]').forEach(el => {
+                el.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+
+            // Select this one
+            element.style.borderColor = '#3b82f6';
+
+            formData.appointmentDate = date;
+            formData.appointmentTime = time;
+            console.log('Selected slot:', date, time);
+        }
+
+        /**
+         * Generate health suggestions
+         */
+        function generateHealthSuggestions() {
+            if (!formData.selectedDepartment || !formData.symptoms) {
+                alert('Please complete the previous steps');
+                return;
+            }
+
+            try {
+                if (typeof HealthSuggestionAI === 'undefined') {
+                    console.error('HealthSuggestionAI model not loaded');
+                    alert('AI model not loaded');
+                    return;
+                }
+
+                const suggestions = HealthSuggestionAI.generateReport(
+                    formData.selectedDepartment,
+                    formData.symptoms
+                );
+
+                formData.healthSuggestions = suggestions;
+                console.log('Health suggestions:', suggestions);
+
+                displayHealthSuggestions(suggestions);
+                showStep(6);
+
+            } catch (error) {
+                console.error('Error generating suggestions:', error);
+                alert('Error generating health suggestions');
+            }
+        }
+
+        /**
+         * Display health suggestions
+         */
+        function displayHealthSuggestions(suggestions) {
+            const sugDisplay = document.getElementById('healthSuggestionsDisplay');
+            if (!sugDisplay) return;
+
+            let html = '<div style="display: flex; flex-direction: column; gap: 15px;">';
+
+            if (suggestions.healthTips && suggestions.healthTips.length > 0) {
+                html += `<div><h4 style="margin-top: 0; color: #10b981;">💚 Health Tips</h4>`;
+                suggestions.healthTips.forEach(tip => {
+                    html += `<div style="margin-bottom: 10px; padding: 10px; background: rgba(16, 185, 129, 0.1); border-radius: 6px;">• ${tip}</div>`;
+                });
+                html += `</div>`;
+            }
+
+            if (suggestions.preVisitChecklist && suggestions.preVisitChecklist.length > 0) {
+                html += `<div><h4 style="color: #f59e0b;">📋 Pre-Visit Checklist</h4>`;
+                suggestions.preVisitChecklist.forEach(item => {
+                    html += `<div style="margin-bottom: 8px;">
+                        <input type="checkbox" id="check_${Math.random()}" style="margin-right: 8px;">
+                        <label style="cursor: pointer;">${item}</label>
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            if (suggestions.warning) {
+                html += `<div style="background: rgba(239, 68, 68, 0.1); border-left: 4px solid #ef4444; padding: 12px; border-radius: 6px; color: #ef4444;">
+                    <strong>⚠️ Important:</strong> ${suggestions.warning}
+                </div>`;
+            }
+
+            html += '</div>';
+            sugDisplay.innerHTML = html;
+        }
+
+        /**
+         * Proceed to booking confirmation
+         */
+        function proceedToConfirmation() {
+            if (!formData.appointmentDate || !formData.appointmentTime || !formData.doctor) {
+                alert('Please complete all steps first');
+                return;
+            }
+
+            // Confirm and show success
+            const bookingDetails = {
+                symptoms: formData.symptoms,
+                department: formData.selectedDepartment,
+                doctor: formData.doctor,
+                date: formData.appointmentDate,
+                time: formData.appointmentTime,
+                bookingId: `APT-${Date.now().toString(36).toUpperCase()}`,
+                bookedAt: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            localStorage.setItem('lastBooking', JSON.stringify(bookingDetails));
+            
+            let history = JSON.parse(localStorage.getItem('bookingHistory') || '[]');
+            history.push(bookingDetails);
+            localStorage.setItem('bookingHistory', JSON.stringify(history));
+
+            // Show success modal
+            showSuccessBookingModal(bookingDetails);
+        }
+    </script>
+</body>
+</html>

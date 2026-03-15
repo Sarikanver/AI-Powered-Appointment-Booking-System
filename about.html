@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Hospitals - About Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        header {
+            background: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1f2937;
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #374151;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 11px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        /* Main Content */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Content */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .about-text p {
+            color: #6b7280;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .about-text li {
+            color: #374151;
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .about-text li::before {
+            content: '✓';
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .about-image {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        .doctor-info h3 {
+            color: #1f2937;
+            font-size: 18px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .doctor-specialty {
+            color: #667eea;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .doctor-info p {
+            color: #6b7280;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-box {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .service-box h3 {
+            color: #1f2937;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .service-box p {
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-box h4 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .stat-box p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer p {
+            color: #d1d5db;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="sa_hospitals_login.html" class="logo">
+                <img src="hos.webp" alt="SA Hospitals Logo" class="logo-image" style="height: 60px; width: auto; object-fit: contain;">
+                <div class="logo-text">
+                    <h1>SA HOSPITALS</h1>
+                </div>
+            </a>
+            <nav>
+                <a href="sa_hospitals_login.html">Home</a>
+                <a href="#services">Services</a>
+                <a href="#doctors">Doctors</a>
+            </nav>
+            <a href="login.html" class="btn-login">Login / Signup</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About SA Hospitals</h1>
+            <p>Delivering Excellence in Healthcare Since 1995</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Our Story</h3>
+                <p>SA Hospitals has been a beacon of healthcare excellence in Coimbatore for over 25 years. Founded in 1995, we have consistently delivered premium healthcare services to thousands of patients with compassion and expertise.</p>
+                <p>Our state-of-the-art facility combines cutting-edge medical technology with the warmth of personalized care, making us one of the most trusted healthcare providers in the region.</p>
+                
+                <h3 style="margin-top: 30px;">Our Mission</h3>
+                <p>To provide accessible, affordable, and high-quality healthcare services to every patient, regardless of their background or financial status.</p>
+
+                <h3 style="margin-top: 30px;">Why Choose Us</h3>
+                <ul>
+                    <li>25+ Years of Healthcare Excellence</li>
+                    <li>100+ Experienced Medical Professionals</li>
+                    <li>Advanced Medical Technology & Equipment</li>
+                    <li>24/7 Emergency Services</li>
+                    <li>Compassionate Patient Care</li>
+                    <li>Affordable Treatment Plans</li>
+                </ul>
+            </div>
+
+            <div class="about-image">
+                <img src="D:\AI Appointment System\OIP.webp" alt="SA Hospitals - Modern Medical Facility" style="width: 100%; height: 400px; object-fit: cover; border-radius: 10px;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Comprehensive healthcare solutions for you and your family</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-box">
+                <div class="service-icon">🚑</div>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency services with advanced trauma care and rapid response teams to handle life-threatening conditions.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon">🔬</div>
+                <h3>Diagnostic Services</h3>
+                <p>State-of-the-art diagnostic labs with CT scan, MRI, X-ray, ultrasound, and comprehensive blood testing facilities.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon">👨‍⚕️</div>
+                <h3>Consultations</h3>
+                <p>Expert consultations with experienced doctors across 30+ specializations including general practice and advanced specialties.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon">🏨</div>
+                <h3>Hospital Admission</h3>
+                <p>Comfortable private and general wards with modern amenities, nursing care, and visitor facilities for patient recovery.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon">💊</div>
+                <h3>Pharmacy</h3>
+                <p>Complete in-house pharmacy with genuine medicines, vaccines, and health supplements with home delivery options.</p>
+            </div>
+            <div class="service-box">
+                <div class="service-icon">🩺</div>
+                <h3>Preventive Care</h3>
+                <p>Regular health checkups, wellness programs, and preventive care packages to maintain optimal health.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section" id="doctors">
+        <div class="section-title">
+            <h2>Our Medical Team</h2>
+            <p>Meet our experienced and dedicated healthcare professionals</p>
+        </div>
+
+        <div class="doctors-grid">
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="file:///D:/AI Appointment System/_98429541_movie-15-04-17-vj.atlee-715.jpg" alt="Dr. Rajesh Kumar - Cardiologist" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Maaran</h3>
+                    <div class="doctor-specialty">Cardiology Specialist</div>
+                    <p>With 20+ years of experience in heart care and cardiac surgery, Dr. Kumar is recognized for his expertise in complex cardiac procedures.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="file:///D:/AI Appointment System/EhcooHQUwAAy243.jpg" alt="Dr. Priya Sharma - General Physician" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Priya Sharma</h3>
+                    <div class="doctor-specialty">General Physician</div>
+                    <p>An excellent communicator with a compassionate approach, Dr. Sharma specializes in comprehensive general healthcare and preventive medicine.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="file:///D:/AI Appointment System/oar2.jpg" alt="Dr. Arun Singh - Orthopedic Surgeon" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Arjun reddy</h3>
+                    <div class="doctor-specialty">Orthopedic Surgeon</div>
+                    <p>Specializing in joint replacement and sports medicine, Dr. Singh has successfully performed over 5000 orthopedic surgeries.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="file:///D:/AI Appointment System/Screenshot 2026-02-03 095502.png" alt="Dr. Neha Patel - Pediatrician" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. malathi</h3>
+                    <div class="doctor-specialty">Pediatrician</div>
+                    <p>Dedicated to child healthcare with special expertise in newborn care, vaccinations, and childhood development.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="original_vP9I3436K6AYvO1UR9R9YMsT6NY.webp" alt="Dr. Vikram Rao - Neurology Specialist" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Vikram Rao</h3>
+                    <div class="doctor-specialty">Neurology Specialist</div>
+                    <p>Expert in treating neurological disorders with advanced diagnostic and therapeutic techniques.</p>
+                </div>
+            </div>
+
+            <div class="doctor-card">
+                <div class="doctor-image">
+                    <img src="https://images.unsplash.com/photo-1597239957145-2a1e374bd156?w=400&q=80&crop=entropy&cs=tinysrgb" alt="Dr. Anjali Gupta - Gynecologist" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="doctor-info">
+                    <h3>Dr. Anjali Gupta</h3>
+                    <div class="doctor-specialty">Gynecologist</div>
+                    <p>Specialized in women's health, maternity care, and obstetric procedures with a patient-centric approach.</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h4>50K+</h4>
+                <p>Happy Patients</p>
+            </div>
+            <div class="stat-box">
+                <h4>100+</h4>
+                <p>Expert Doctors</p>
+            </div>
+            <div class="stat-box">
+                <h4>30+</h4>
+                <p>Specializations</p>
+            </div>
+            <div class="stat-box">
+                <h4>25+</h4>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SA Hospitals. All Rights Reserved. | Coimbatore, Tamil Nadu, India</p>
+        <p style="margin-top: 10px;">📞 +91 (422) 555-1234 | 📧 contact@sahospitals.com</p>
+    </footer>
+</body>
+</html>

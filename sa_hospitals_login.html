@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Hospitals - Premium Healthcare & AI Appointment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(15, 12, 41, 0.85) 0%, rgba(48, 43, 99, 0.85) 50%, rgba(36, 36, 62, 0.85) 100%),
+                url('ChatGPT Image Feb 26, 2026, 12_58_06 AM.png') center/cover fixed no-repeat;
+            overflow-x: hidden;
+            overflow-y: auto;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============ HEADER & NAVIGATION ============ */
+        header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 0;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 30px;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar-item a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .top-bar-item a:hover {
+            opacity: 0.8;
+            transform: translateX(2px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 11px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: 
+                linear-gradient(135deg, rgba(15, 12, 41, 0.85) 0%, rgba(48, 43, 99, 0.85) 50%, rgba(36, 36, 62, 0.85) 100%),
+                url('ChatGPT Image Feb 26, 2026, 12_58_06 AM.png') center/cover fixed no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 140px 20px;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+            25% { transform: translateY(-40px) translateX(-20px) scale(1.05); }
+            50% { transform: translateY(-80px) translateX(40px) scale(1.1); }
+            75% { transform: translateY(-40px) translateX(60px) scale(1.05); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.15;
+            text-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(255, 255, 255, 0.15);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 21px;
+            opacity: 0.98;
+            margin-bottom: 45px;
+            font-weight: 600;
+            text-shadow: 
+                0 3px 15px rgba(0, 0, 0, 0.25),
+                0 0 20px rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.6px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+            padding: 14px 38px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 14px 38px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            border: 2px solid white;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            transform: translateY(-3px);
+        }
+
+        /* ============ QUICK FEATURES ============ */
+        .quick-features {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 45px 20px;
+            margin: -60px 20px 0;
+            max-width: 1360px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 20px;
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 25px 20px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: all 0.3s;
+            filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.2));
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotateY(20deg);
+            filter: drop-shadow(0 8px 16px rgba(102, 126, 234, 0.4));
+        }
+
+        .feature-card h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+        }
+
+        /* ============ SERVICES SECTION ============ */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 4px solid rgba(102, 126, 234, 0.5);
+            position: relative;
+            overflow: visible;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.15);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotateY(20deg);
+            filter: drop-shadow(0 5px 15px rgba(102, 126, 234, 0.4));
+        }
+
+        .service-card h3 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ AI APPOINTMENT SECTION ============ */
+        .ai-section {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .ai-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .ai-text h2 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .ai-text p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .ai-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .ai-features li {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .ai-features li::before {
+            content: '✓';
+            color: #667eea;
+            font-size: 20px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .ai-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .ai-box h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .ai-box p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ============ DEPARTMENTS SECTION ============ */
+        /* Department Info Modal */
+        .dept-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 12, 41, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .dept-modal.show {
+            display: flex;
+        }
+
+        .dept-modal-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 250, 251, 0.98) 100%);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 620px;
+            width: 90%;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 1.5px solid rgba(102, 126, 234, 0.3);
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: #1f2937;
+        }
+
+        .close-modal:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 1.5px solid #667eea;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .dept-modal h2 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .dept-modal-icon {
+            font-size: 54px;
+            margin-bottom: 20px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dept-modal p {
+            color: #374151;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .dept-benefits {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 14px;
+            padding: 24px;
+            margin: 25px 0;
+            border: 1px solid rgba(102, 126, 234, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .dept-benefits h4 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .dept-benefits ul {
+            list-style: none;
+        }
+
+        .dept-benefits li {
+            color: #1f2937;
+            padding: 10px 0;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .dept-benefits li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: 900;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .dept-modal-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            margin-top: 25px;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .dept-modal-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.45);
+        }
+
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .dept-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            border: 1.5px solid rgba(102, 126, 234, 0.3);
+            backdrop-filter: blur(30px);
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% -50%, rgba(102, 126, 234, 0.15) 0%, transparent 60%),
+                        radial-gradient(circle at 100% 100%, rgba(118, 75, 162, 0.1) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .dept-card:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1.5px solid rgba(102, 126, 234, 0.6);
+        }
+
+        .dept-card:hover::before {
+            opacity: 1;
+        }
+
+        .dept-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+            display: inline-block;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dept-card:hover .dept-icon {
+            transform: scale(1.2) rotateY(10deg);
+            animation: none;
+        }
+
+        .dept-card h3 {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dept-card p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .learn-more-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(102, 126, 234, 0.5);
+        }
+
+        /* ============ STATS SECTION ============ */
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            line-height: 1;
+            letter-spacing: 0px;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 20px 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(209, 213, 219, 0.9);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #fbbf24;
+            transform: translateX(4px);
+        }
+
+        .footer-contact h4 {
+            font-size: 13px;
+            color: #fbbf24;
+            margin-bottom: 8px;
+            margin-top: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-contact p {
+            color: rgba(209, 213, 219, 0.8);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-contact a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: #93c5fd;
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(55, 65, 81, 0.5);
+            margin: 30px 0;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            color: rgba(156, 163, 175, 0.8);
+            font-size: 13px;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 10px;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .ai-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .stat-item h3 {
+                font-size: 36px;
+            }
+
+            .stat-item {
+                padding: 30px 20px;
+            }
+        }
+
+        .counter {
+            display: inline-block;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            will-change: contents;
+            contain: layout style paint;
+            min-width: 120px;
+            text-align: center;
+            vertical-align: baseline;
+            line-height: 1;
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 20% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .modal h2 {
+            color: #1f2937;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .modal p {
+            color: #6b7280;
+            font-size: 13px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .modal-btn.login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .modal-btn.cancel {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #d1d5db;
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ TOP BAR ============ -->
+    <div class="top-bar">
+        <div class="top-bar-content">
+            <div class="top-bar-left">
+                <div class="top-bar-item">
+                    <span>📞</span>
+                    <a href="tel:+914225551234">+91 (422) 555-1234</a>
+                </div>
+                <div class="top-bar-item">
+                    <span>📧</span>
+                    <a href="mailto:contact@sahospitals.com">contact@sahospitals.com</a>
+                </div>
+            </div>
+            <a href="emergency-services.html" style="color: white; text-decoration: none; font-weight: 700; cursor: pointer; transition: opacity 0.3s;">🚑 24/7 Emergency Services Available</a>
+        </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="hos.webp" alt="SA Hospitals Logo" class="logo-image" style="height: 60px; width: auto; object-fit: contain;">
+                <div class="logo-text">
+                    <h1>SA HOSPITALS</h1>
+                    <p>Healthcare Excellence</p>
+                </div>
+            </a>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#departments">Departments</a>
+                <a href="javascript:void(0)" onclick="goToAIBooking()">AI Appointment</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn-book" onclick="checkLoginAndScroll()">Book Appointment</button>
+            <a href="login.html" class="btn-book" style="text-decoration: none; display: inline-block; margin-left: 10px;">Login / Signup</a>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero" id="home">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1400 800%22><defs><linearGradient id=%22grad1%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:rgba(255,255,255,0.08)%22/><stop offset=%22100%25%22 style=%22stop-color:rgba(255,255,255,0.02)%22/></linearGradient><filter id=%22blur%22><feGaussianBlur in=%22SourceGraphic%22 stdDeviation=%222%22/></filter><pattern id=%22hexagons%22 x=%220%22 y=%220%22 width=%22100%22 height=%22100%22 patternUnits=%22userSpaceOnUse%22><path d=%22M50 0 L100 25 L100 75 L50 100 L0 75 L0 25 Z%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.08)%22 stroke-width=%221%22/></pattern><pattern id=%22crosses%22 x=%220%22 y=%220%22 width=%2260%22 height=%2260%22 patternUnits=%22userSpaceOnUse%22><g fill=%22none%22 stroke=%22rgba(255,255,255,0.05)%22 stroke-width=%220.8%22><path d=%22M30 0 L30 60%22/><path d=%22M0 30 L60 30%22/></g></pattern></defs><rect width=%221400%22 height=%22800%22 fill=%22url(%23hexagons)%22 opacity=%220.4%22/><rect width=%221400%22 height=%22800%22 fill=%22url(%23crosses)%22/><path d=%22M0 400 Q350 200 700 400 T1400 400%22 stroke=%22rgba(255,255,255,0.1)%22 stroke-width=%222%22 fill=%22none%22 filter=%22url(%23blur)%22/><path d=%22M0 300 Q350 100 700 300 T1400 300%22 stroke=%22rgba(255,255,255,0.06)%22 stroke-width=%221.5%22 fill=%22none%22/><circle cx=%22250%22 cy=%22150%22 r=%22120%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.07)%22 stroke-width=%221.5%22 opacity=%220.6%22/><circle cx=%221150%22 cy=%22650%22 r=%22140%22 fill=%22none%22 stroke=%22rgba(255,255,255,0.07)%22 stroke-width=%221.5%22 opacity=%220.6%22/><g fill=%22rgba(255,255,255,0.04)%22 opacity=%220.5%22><path d=%22M100 50 L90 70 L110 70 Z%22/><path d=%22M200 100 L190 120 L210 120 Z%22/><path d=%22M1300 200 L1290 220 L1310 220 Z%22/><path d=%22M300 700 L290 720 L310 720 Z%22/></g></svg>') center/cover no-repeat; opacity: 0.6; z-index: 0;"></div>
+        <div class="hero-content">
+            <h1>Your Health is Our Responsibility</h1>
+            <p>Experience premium healthcare with AI-powered appointment booking and expert medical professionals</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToAI()">AI Appointment Booking</button>
+                <button class="btn-secondary">Explore Services</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ QUICK FEATURES ============ -->
+    <div class="quick-features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Booking</h3>
+                <p>AI-powered appointment system</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏥</div>
+                <h3>50+ Specialties</h3>
+                <p>Comprehensive healthcare services</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍⚕️</div>
+                <h3>100+ Doctors</h3>
+                <p>Expert medical professionals</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Advanced Labs</h3>
+                <p>State-of-the-art diagnostics</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ SERVICES SECTION ============ -->
+    <section class="section" id="services">
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Comprehensive healthcare services designed for your wellness</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Emergency Care</h3>
+                <p>24/7 emergency services with advanced trauma care and life-saving treatments available round the clock.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Diagnostic Services</h3>
+                <p>Advanced diagnostic labs with CT scan, MRI, X-ray, ultrasound, and comprehensive blood tests.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💊</div>
+                <h3>Pharmacy Services</h3>
+                <p>Complete pharmacy with medicines, vaccines, and health supplements delivered to your doorstep.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚑</div>
+                <h3>Ambulance Service</h3>
+                <p>Fast and reliable ambulance service with trained paramedics for emergency transport.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👨‍⚕️</div>
+                <h3>Consultation Services</h3>
+                <p>Online and in-person consultations with experienced doctors across all specialties.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏨</div>
+                <h3>Hospital Admission</h3>
+                <p>Comfortable hospital rooms with modern facilities and compassionate nursing care.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ AI APPOINTMENT SYSTEM ============ -->
+    <section class="ai-section" id="ai-appointment">
+        <div class="ai-container">
+            <div class="section-title">
+                <h2>AI-Powered Appointment Booking</h2>
+                <p>Smart scheduling system that learns from your preferences</p>
+            </div>
+            <div class="ai-content">
+                <div class="ai-text">
+                    <h2>Intelligent Healthcare Scheduling</h2>
+                    <p>Our advanced AI system learns from your medical history and preferences to suggest the perfect appointment slots. No more endless waiting or scheduling conflicts.</p>
+                    <ul class="ai-features">
+                        <li>Intelligent Doctor Matching</li>
+                        <li>Predictive Wait Time Estimation</li>
+                        <li>Smart Availability Suggestions</li>
+                        <li>Automated Reminders & Follow-ups</li>
+                        <li>Personalized Health Recommendations</li>
+                        <li>Real-time Slot Updates</li>
+                    </ul>
+                </div>
+                <div class="ai-box">
+                    <h3>How AI Appointment Works</h3>
+                    <p><strong>Step 1:</strong> Enter your symptoms or select speciality</p>
+                    <p style="margin-top: 15px;"><strong>Step 2:</strong> AI analyzes your health profile</p>
+                    <p style="margin-top: 15px;"><strong>Step 3:</strong> Get matched with best doctors</p>
+                    <p style="margin-top: 15px;"><strong>Step 4:</strong> Choose from AI-suggested slots</p>
+                    <p style="margin-top: 15px;"><strong>Step 5:</strong> Instant confirmation & updates</p>
+                    <button class="btn-primary" style="margin-top: 25px; width: 100%;" onclick="goToAIBooking()">
+                        Book with AI Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DEPARTMENTS ============ -->
+    <section class="section" id="departments">
+        <div class="section-title">
+            <h2>Our Departments</h2>
+            <p>Specialized medical care across multiple departments</p>
+        </div>
+        <div class="departments-grid">
+            <div class="dept-card">
+                <div class="dept-icon">❤️</div>
+                <h3>Cardiology</h3>
+                <p>Heart and cardiovascular disease treatment</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('cardiology', '❤️', 'Cardiology', 'Heart and Cardiovascular Care', 'Our cardiology department specializes in treating heart diseases and cardiovascular conditions. We offer comprehensive diagnostic services, interventional procedures, and cardiac rehabilitation programs.', ['Coronary Angiography', 'Heart Valve Replacement', 'Cardiac MRI', 'ECG & Stress Testing']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">🧠</div>
+                <h3>Neurology</h3>
+                <p>Neurological disorders and treatment</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('neurology', '🧠', 'Neurology', 'Neurological Disorders Treatment', 'Expert care for neurological conditions including stroke, epilepsy, Parkinson disease, and neurological emergencies. Advanced diagnostic imaging and treatment options available.', ['EEG & EMG', 'CT & MRI Scanning', 'Neurological Surgery', 'Rehabilitation Therapy']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">👶</div>
+                <h3>Pediatrics</h3>
+                <p>Child healthcare and development</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('pediatrics', '👶', 'Pediatrics', 'Child Healthcare & Development', 'Comprehensive child healthcare from newborn to adolescent. Including pediatric emergency care, vaccinations, growth monitoring, and developmental assessment.', ['Newborn Screening', 'Vaccinations', 'Growth Monitoring', 'Developmental Assessment']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">🦴</div>
+                <h3>Orthopedics</h3>
+                <p>Bone and joint health services</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('orthopedics', '🦴', 'Orthopedics', 'Bone & Joint Health Services', 'Specialized orthopedic care for all bone and joint conditions. From sports injuries to complex joint replacements with latest arthroscopic techniques.', ['Joint Replacement', 'Arthroscopy', 'Fracture Management', 'Spine Surgery']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">👩‍⚕️</div>
+                <h3>Gynecology</h3>
+                <p>Women's health and maternity care</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('gynecology', '👩‍⚕️', 'Gynecology', 'Womens Health & Maternity Care', 'Complete women healthcare services including antenatal care, obstetrics, gynecological surgeries, and reproductive health services.', ['Antenatal Care', 'Labor & Delivery', 'Gynecological Surgery', 'Fertility Treatment']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">🔪</div>
+                <h3>General Surgery</h3>
+                <p>Surgical treatments and procedures</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('surgery', '🔪', 'General Surgery', 'Surgical Treatments & Procedures', 'Comprehensive general surgery services for common surgical conditions with minimally invasive techniques and laparoscopic procedures available.', ['Laparoscopic Surgery', 'Hernia Repair', 'Appendectomy', 'Gallbladder Surgery']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">👓</div>
+                <h3>Ophthalmology</h3>
+                <p>Eye care and vision correction</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('ophthalmology', '👓', 'Ophthalmology', 'Eye Care & Vision Correction', 'Complete eye care and vision services including cataract surgery, LASIK, glaucoma management, and retinal disorders treatment.', ['Cataract Surgery', 'LASIK/PRK', 'Glaucoma Management', 'Retinal Treatment']); event.stopPropagation();">Learn More</button>
+            </div>
+            <div class="dept-card">
+                <div class="dept-icon">🦷</div>
+                <h3>Dental</h3>
+                <p>Comprehensive dental services</p>
+                <button class="learn-more-btn" onclick="showDeptInfo('dental', '🦷', 'Dental', 'Comprehensive Dental Services', 'Full range of dental services from preventive care to cosmetic dentistry and oral surgery with advanced digital technology.', ['Root Canal Treatment', 'Implants', 'Teeth Whitening', 'Orthodontics']); event.stopPropagation();">Learn More</button>
+            </div>
+        </div>
+
+        <!-- Department Modal -->
+        <div id="deptModal" class="dept-modal" onclick="if(event.target.id === 'deptModal') closeDeptModal()">
+            <div class="dept-modal-content">
+                <button class="close-modal" onclick="closeDeptModal()">✕</button>
+                <span class="dept-modal-icon" id="modalIcon"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription"></p>
+                <div class="dept-benefits">
+                    <h4>Key Services:</h4>
+                    <ul id="modalBenefits"></ul>
+                </div>
+                <button class="dept-modal-btn" onclick="bookAppointment()">Book Appointment Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STATISTICS ============ -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3><span class="counter" data-target="50000">0</span>K+</h3>
+                <p>Patients Treated</p>
+            </div>
+            <div class="stat-item">
+                <h3><span class="counter" data-target="100">0</span>+</h3>
+                <p>Expert Doctors</p>
+            </div>
+            <div class="stat-item">
+                <h3><span class="counter" data-target="30">0</span>+</h3>
+                <p>Specializations</p>
+            </div>
+            <div class="stat-item">
+                <h3><span class="counter" data-target="98">0</span>%</h3>
+                <p>Patient Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact">
+        <div class="footer-content">
+            <!-- About -->
+            <div class="footer-section">
+                <h3>About SA Hospitals</h3>
+                <p style="color: #d1d5db; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">
+                    Leading healthcare provider in Coimbatore with state-of-the-art facilities and compassionate care since 1995. Dedicated to providing premium healthcare services.
+                </p>
+                <ul>
+                    <li><a href="#">Our History</a></li>
+                    <li><a href="#">Mission & Vision</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Emergency Care</a></li>
+                    <li><a href="#">Consultations</a></li>
+                    <li><a href="#">Diagnostics</a></li>
+                    <li><a href="#">Pharmacy</a></li>
+                    <li><a href="#">Ambulance</a></li>
+                    <li><a href="#">Hospital Admission</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <div class="footer-contact">
+                    <h4>Address</h4>
+                    <p>123, Hospital Road<br>Coimbatore, Tamil Nadu 641001<br>India</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Phone</h4>
+                    <p><a href="tel:+914225551234">+91 (422) 555-1234</a> (Main)<br>
+                    <a href="tel:+914225555678">+91 (422) 555-5678</a> (Emergency)</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Email</h4>
+                    <p><a href="mailto:contact@sahospitals.com">contact@sahospitals.com</a><br>
+                    <a href="mailto:emergency@sahospitals.com">emergency@sahospitals.com</a></p>
+                </div>
+            </div>
+
+            <!-- Hours -->
+            <div class="footer-section">
+                <h3>Operating Hours</h3>
+                <div class="footer-contact">
+                    <h4>Emergency</h4>
+                    <p>24 Hours / 7 Days</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Out Patient</h4>
+                    <p>Mon-Fri: 9:00 AM - 6:00 PM<br>
+                    Saturday: 9:00 AM - 2:00 PM<br>
+                    Sunday: Closed</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Location</h4>
+                    <p>🗺️ Coimbatore, Tamil Nadu<br>
+                    Accessible by public transport</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 SA Hospitals. All Rights Reserved.</p>
+            <p>Accredited by: NABH | IAPC | ISO 9001:2015 Certified</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">🔐</div>
+            <h2>Login Required</h2>
+            <p>Please log in to your SA Hospitals account to book an appointment.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn login" onclick="window.location.href='login.html'">Go to Login</button>
+                <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToAI() {
+            document.getElementById('ai-appointment').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function checkLoginAndScroll() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                scrollToAI();
+            } else {
+                openModal();
+            }
+        }
+
+        function openModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Check for login parameter in URL
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('loggedIn') === 'true') {
+                // User just logged in
+                localStorage.setItem('isLoggedIn', 'true');
+            }
+        });
+
+        // Animated Counter for Statistics
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000; // 2 seconds
+                const updateInterval = 50; // Update every 50ms instead of 16ms
+                const frameCount = duration / updateInterval;
+                const increment = target / frameCount;
+                let current = 0;
+                let lastDisplayed = -1;
+
+                const updateCounter = () => {
+                    current += increment;
+                    const displayed = Math.floor(current);
+                    
+                    // Only update DOM if the displayed value actually changed
+                    if (displayed !== lastDisplayed) {
+                        counter.textContent = displayed;
+                        lastDisplayed = displayed;
+                    }
+                    
+                    if (current < target) {
+                        setTimeout(updateCounter, updateInterval);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Trigger animation when stats section is visible
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    animateCounters();
+                }
+            });
+        }, observerOptions);
+
+        // Observe stats section when page loads
+        window.addEventListener('load', () => {
+            const statsSection = document.querySelector('.stats-section');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+        });
+
+        // Department Modal Functions
+        function showDeptInfo(deptId, icon, title, subtitle, description, benefits) {
+            const modal = document.getElementById('deptModal');
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('modalTitle').textContent = title;
+            
+            // Add subtitle styling
+            const subtitleEl = document.createElement('p');
+            subtitleEl.style.fontSize = '16px';
+            subtitleEl.style.color = '#667eea';
+            subtitleEl.style.fontWeight = '600';
+            subtitleEl.style.marginBottom = '10px';
+            subtitleEl.textContent = subtitle;
+            
+            document.getElementById('modalTitle').parentElement.insertBefore(subtitleEl, document.getElementById('modalTitle').nextSibling);
+            
+            document.getElementById('modalDescription').textContent = description;
+            
+            const benefitsList = document.getElementById('modalBenefits');
+            benefitsList.innerHTML = '';
+            benefits.forEach(benefit => {
+                const li = document.createElement('li');
+                li.textContent = benefit;
+                benefitsList.appendChild(li);
+            });
+            
+            modal.classList.add('show');
+        }
+
+        function closeDeptModal() {
+            const modal = document.getElementById('deptModal');
+            modal.classList.remove('show');
+            // Clean up subtitle element
+            const subtitle = document.querySelector('[style*="667eea"]');
+            if (subtitle) subtitle.remove();
+        }
+
+        function bookAppointment() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                window.location.href = 'appointment-booking.html'; // Redirect to booking page
+            } else {
+                alert('Please login to book an appointment');
+                closeDeptModal();
+                document.getElementById('loginModal').style.display = 'flex';
+            }
+        }
+
+        function goToAIBooking() {
+            // Go directly to AI booking page without requiring login
+            window.location.href = 'ai-appointment-booking.html';
+        }
+
+        // Close modal when pressing Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDeptModal();
+            }
+        });
+    </script>
+</body>
+</html>

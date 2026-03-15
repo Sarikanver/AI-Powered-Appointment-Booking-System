@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24/7 Emergency Services - SA Hospitals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            overflow-x: hidden;
+            overflow-y: auto;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 50%, rgba(231, 76, 60, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(192, 57, 43, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============ HEADER & NAVIGATION ============ */
+        header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 14px 0;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 30px;
+        }
+
+        .top-bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar-item a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .top-bar-item a:hover {
+            opacity: 0.8;
+            transform: translateX(2px);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(231, 76, 60, 0.4);
+        }
+
+        .logo-text h1 {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .btn-book {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 11px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-book:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.5);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(231, 76, 60, 0.3);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 35px;
+            font-weight: 600;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+
+        /* ============ EMERGENCY SERVICES CONTENT ============ */
+        .emergency-container {
+            max-width: 1300px;
+            margin: -60px auto 80px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .emergency-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .emergency-card h3 {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 900;
+        }
+
+        .emergency-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .call-button {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .call-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.5);
+        }
+
+        .services-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 60px 50px;
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .services-section h2 {
+            font-size: 42px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: 900;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(231, 76, 60, 0.2);
+            backdrop-filter: blur(20px);
+        }
+
+        .service-item:hover {
+            transform: translateY(-12px);
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.15);
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover .service-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .service-item h4 {
+            font-size: 20px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .service-item p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .availability {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(231, 76, 60, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 20px 50px rgba(231, 76, 60, 0.3); }
+            50% { box-shadow: 0 20px 60px rgba(231, 76, 60, 0.5); }
+        }
+
+        .availability h3 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            font-weight: 900;
+        }
+
+        .availability p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 6px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: rgba(31, 41, 55, 0.8);
+            backdrop-filter: blur(20px);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 50px 20px 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                gap: 15px;
+                font-size: 12px;
+            }
+
+            .emergency-card h3 {
+                font-size: 24px;
+            }
+            .ai{
+                
+        }
+    </style>
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header>
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <div class="top-bar-left">
+                    <div class="top-bar-item">
+                        <span>📞</span>
+                        <a href="tel:+914225551234">Emergency: +91 (422) 555-1234</a>
+                    </div>
+                    <div class="top-bar-item">
+                        <span>📧</span>
+                        <a href="mailto:emergency@sahospitals.com">emergency@sahospitals.com</a>
+                    </div>
+                </div>
+                <div style="color: white; font-weight: 700;">🚑 Available 24/7/365</div>
+            </div>
+        </div>
+        <div class="nav-container">
+            <a href="sa_hospitals_login.html" class="logo">
+                <div class="logo-icon">🚑</div>
+                <div class="logo-text">
+                    <h1>SA HOSPITALS</h1>
+                    <p>Emergency Services</p>
+                </div>
+            </a>
+            <nav>
+                <a href="sa_hospitals_login.html">Home</a>
+                <a href="sa_hospitals_login.html#services">Services</a>
+                <a href="sa_hospitals_login.html#departments">Departments</a>
+                <a href="sa_hospitals_login.html#contact">Contact</a>
+            </nav>
+            <a href="login.html" class="btn-book">Login / Signup</a>
+        </div>
+    </header>
+
+    <!-- ============ HERO SECTION ============ -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🚑 24/7 Emergency Services</h1>
+            <p>Always Available • Always Ready • Always Care</p>
+        </div>
+    </section>
+
+    <!-- ============ EMERGENCY CONTACT CARD ============ -->
+    <div class="emergency-container">
+        <div class="emergency-card">
+            <h3>📞 Emergency Hotline</h3>
+            <p style="font-size: 24px; font-weight: 700; color: #e74c3c; margin-bottom: 30px;">+91 (422) 555-1234</p>
+            <p>Call our emergency hotline immediately for any medical emergency. Our experienced medical team is available round the clock to provide immediate assistance and treatment.</p>
+            <a href="tel:+914225551234" class="call-button">📞 Call Now</a>
+            <a href="mailto:emergency@sahospitals.com" class="call-button" style="background: #3498db;">📧 Email Support</a>
+        </div>
+    </div>
+
+    <!-- ============ AVAILABILITY BANNER ============ -->
+    <div class="emergency-container">
+        <div class="availability">
+            <h3>⏰ Round-The-Clock Operation</h3>
+            <p>Available Every Hour • Every Day • Every Season</p>
+            <div>
+                <span class="badge">24 Hours</span>
+                <span class="badge">7 Days a Week</span>
+                <span class="badge">365 Days a Year</span>
+                <span class="badge">Holidays Included</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ EMERGENCY SERVICES ============ -->
+    <div class="emergency-container">
+        <div class="services-section">
+            <h2>Our Emergency Services</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <span class="service-icon">🚨</span>
+                    <h4>Immediate Triage</h4>
+                    <p>Fast assessment and prioritization of your medical condition to ensure timely treatment and care.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">⚡</span>
+                    <h4>Trauma Care</h4>
+                    <p>Advanced trauma management with specialist surgeons and fully equipped operating theaters available instantly.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">❤️</span>
+                    <h4>Cardiac Emergency</h4>
+                    <p>Dedicated cardiac care unit with cardiologists and state-of-the-art equipment for heart emergencies.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🧠</span>
+                    <h4>Neurological Support</h4>
+                    <p>Expert neurologists available for stroke, seizures, and other neurological emergencies with rapid intervention.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🩺</span>
+                    <h4>General Medical Emergency</h4>
+                    <p>Comprehensive medical emergency care for various acute medical conditions and sudden illnesses.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">👶</span>
+                    <h4>Pediatric Emergency</h4>
+                    <p>Specialized pediatric emergency care with child-friendly environment and experienced pediatricians.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🚑</span>
+                    <h4>Ambulance Service</h4>
+                    <p>Fast and equipped ambulances with paramedics ready for emergency transport and pre-hospital care.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🔬</span>
+                    <h4>Emergency Diagnostic</h4>
+                    <p>Immediate lab tests, X-rays, CT scans, and ultrasound available for rapid diagnosis and treatment planning.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">💉</span>
+                    <h4>Emergency Pharmacy</h4>
+                    <p>Complete pharmacy service with immediate availability of emergency medications and life-saving drugs.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🏥</span>
+                    <h4>ICU Admission</h4>
+                    <p>State-of-the-art ICU beds with advanced monitoring systems and critical care specialists available.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🩹</span>
+                    <h4>Wound Care</h4>
+                    <p>Professional wound management, dressing, and sterile treatment for all types of injuries.</p>
+                </div>
+                <div class="service-item">
+                    <span class="service-icon">🔥</span>
+                    <h4>Burn Treatment</h4>
+                    <p>Specialized burn care unit with expert plastic surgeons and advanced burn management protocols.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ADDITIONAL INFORMATION ============ -->
+    <div class="emergency-container">
+        <div class="emergency-card">
+            <h3>⚕️ Why Choose SA Hospitals for Emergencies?</h3>
+            <p>✓ <strong>Experienced Team:</strong> Highly trained emergency medicine specialists available 24/7</p>
+            <p>✓ <strong>Modern Equipment:</strong> Latest medical technology for accurate diagnosis and treatment</p>
+            <p>✓ <strong>Fast Response:</strong> Average response time of less than 5 minutes</p>
+            <p>✓ <strong>Comprehensive Care:</strong> From initial assessment to full recovery management</p>
+            <p>✓ <strong>Insurance Support:</strong> Accepted by all major insurance providers</p>
+            <p>✓ <strong>Patient-Centric:</strong> Compassionate care with family support throughout the process</p>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+        <p>&copy; 2026 SA Hospitals. All rights reserved.</p>
+        <p>Emergency Services | Available 24/7 | Professional Care | Trusted Excellence</p>
+    </footer>
+</body>
+</html>

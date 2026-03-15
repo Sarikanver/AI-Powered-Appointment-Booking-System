@@ -1,0 +1,28 @@
+{
+  "name": "ai-appointment-system",
+  "version": "1.0.0",
+  "description": "AI-Powered Hospital Appointment Booking System with No-Show Prediction",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "http-server -p 8000",
+    "dev": "live-server"
+  },
+  "keywords": [
+    "AI",
+    "Machine Learning",
+    "Appointment Booking",
+    "Healthcare"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.95.3",
+    "@tensorflow/tfjs": "^2.0.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
